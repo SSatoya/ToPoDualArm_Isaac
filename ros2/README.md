@@ -7,7 +7,7 @@
 接続方式に合わせて設定してから起動します。
 
 - **V-Sido**。PCの有線LANにIPアドレスを設定します。 [V-Sido接続方法](../v-sido.md)
-- **U2D2**。機体YAMLの `connection.port` にU2D2のポートを設定します。Dockerでは `/dev/ttyUSB0` を指定します。 [フォロワーYAML](../config/hardware/follower.yaml)
+- **U2D2**。Linuxホストで [U2D2の接続と設定](../u2d2.md) を行います。
 
 ### Dockerで起動する場合
 
@@ -20,8 +20,6 @@ docker compose -f ros2/docker-compose.yaml up --build
 ```
 
 既定はJazzyです。Humbleを使う場合はコマンドの先頭に `ROS_DISTRO=humble` を付けます。位置指令を送る場合は、機体YAMLを実機に合わせて `TORQUE=true` を付けて起動します。個別の機体YAMLは `TOPOARM_CONFIG` で指定できます（コンテナ内では `/workspace/config/` 配下）。
-
-U2D2で起動する場合は、コマンドの末尾に `u2d2` を付けます。ホスト側のポートが `/dev/ttyUSB0` と異なる場合は `U2D2_DEVICE` を指定します。
 
 ### `ros2_ws/src` にクローンして起動する場合
 

@@ -16,10 +16,9 @@ cd demo
 uv sync --managed-python --python 3.12
 ```
 
-U2D2とカメラを接続し、ポート名とカメラIDを確認します。
+U2D2のポートは [U2D2の接続と設定](../u2d2.md#mac) で確認します。USBカメラのIDは次のコマンドで確認します。
 
 ```sh
-uv run python -m serial.tools.list_ports -v
 uv run python - <<'PY'
 from AVFoundation import AVCaptureDevice, AVMediaTypeVideo, AVMediaTypeMuxed
 
@@ -40,14 +39,13 @@ cd demo
 uv sync --managed-python --python 3.12
 ```
 
-U2D2とカメラを接続し、デバイスパスを確認します。
+U2D2は [LinuxのU2D2設定](../u2d2.md#linux) を行います。USBカメラのデバイスパスは次のコマンドで確認します。
 
 ```sh
-ls -l /dev/serial/by-id/
 ls -l /dev/v4l/by-path/*-video-index0
 ```
 
-[demo.yaml](demo.yaml) の `robot.port` にフォロワーの `/dev/serial/by-id/…`、`cameras.left` と `cameras.right` に各カメラの `/dev/v4l/by-path/…-video-index0` を指定します。
+[demo.yaml](demo.yaml) の `cameras.left` と `cameras.right` に各カメラの `/dev/v4l/by-path/…-video-index0` を指定します。
 
 ### パンチルトを使う場合
 

@@ -1,0 +1,5 @@
+# U2D2_SERIALSを対象のシリアル番号に置き換える。複数台は | 区切り。
+# ttyデバイスのアクセス権限。
+ACTION=="add|change", SUBSYSTEM=="tty", KERNEL=="ttyUSB[0-9]*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="U2D2_SERIALS", GROUP="dialout", MODE="0660"
+# FTDIのlatency_timerはttyの親にあるusb-serialデバイスへ設定する（ms）。
+ACTION=="add|change", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="U2D2_SERIALS", ATTR{latency_timer}="2"
