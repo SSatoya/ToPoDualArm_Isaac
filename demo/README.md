@@ -138,6 +138,16 @@ V-Sidoを通常モードにし、`demo.yaml` の `infer.backend` を `vsido` に
 uv run demo infer
 ```
 
+## MuJoCoで収録・推論
+
+`demo/` で実行します。収録先は `demo.yaml` の `record.root` に未使用のパスを指定します。
+
+```sh
+uv run demo record config/quest.yaml --backend mujoco
+uv run demo train
+uv run demo infer --backend mujoco
+```
+
 ## SDK
 
 Pythonバインディングはデモの `uv sync` でビルドされます。フォロワーは `role="follower"`、リーダーは `role="leader"` で開きます。以下は校正済みの機体を使う例です。
