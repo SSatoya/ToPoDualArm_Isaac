@@ -99,7 +99,6 @@ bool DriverSession::configure(bool passive) {
         handler_.close_port();
         return fail("初期状態の確認失敗: " + handler_.last_result().detail);
     }
-    next_diagnostic_ = 0;
     connected_ = true;
     fresh_ = received;
     error_.clear();
@@ -132,7 +131,6 @@ bool DriverSession::activate() {
          !handler_.set_goal_to_present() || !handler_.set_torque(true)))
         return fail(servo_error("現在位置設定・Torque ON失敗"));
     limiter_->reset(handler_.dxls);
-    next_diagnostic_ = 0;
     active_ = true;
     fresh_ = true;
     error_.clear();
@@ -183,11 +181,9 @@ bool DriverSession::read() {
     if (!connected_)
         return fail("接続されていません");
     read_start = seconds();
-    // Torque OFF診断とリーダーでは、各周期にTorqueの実測が必要。
-    const bool full = options_.read_profile == "bam" || !options_.torque || read_start >= next_diagnostic_;
+    // 通常の読み取りでも毎周期、全軸のTorque状態を実測する。
+    const bool full = options_.read_profile == "bam";
     const bool ok = read_with_recovery(full, active_ && options_.torque);
-    if (full && ok)
-        next_diagnostic_ = read_start + 0.25;
     read_end = seconds();
     if (!ok) {
         return fail(handler_.last_result().detail);

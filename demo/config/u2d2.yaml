@@ -1,5 +1,4 @@
 input: u2d2
 leader:
   hardware: ../../config/hardware/leader.yaml
-  port: /dev/u2d2-leader  # Macではリーダーの /dev/cu.usbserial-… を指定する。
   hardware_verified: true

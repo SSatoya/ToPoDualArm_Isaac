@@ -30,7 +30,7 @@ services:
     <<: *ros2-hardware
     profiles: [u2d2]
     devices:
-      - ${U2D2_DEVICE:-/dev/ttyUSB0}:/dev/ttyUSB0
+      - ${U2D2_DEVICE:-/dev/u2d2-follower}:/dev/u2d2-follower
     command:
       - ros2
       - launch

@@ -11,15 +11,23 @@
 
 ### Dockerで起動する場合
 
-Ubuntu上のDockerでV-Sidoの関節I/Oを起動します。
+Ubuntuで、接続方式に合うコマンドをリポジトリ直下で実行します。
 
 ```sh
 git clone https://github.com/fuzzrobo/ToPoDualArm.git
 cd ToPoDualArm
+```
+
+```sh
+# V-Sido
 docker compose -f ros2/docker-compose.yaml up --build
+# U2D2
+docker compose -f ros2/docker-compose.yaml up --build u2d2
 ```
 
 既定はJazzyです。Humbleを使う場合はコマンドの先頭に `ROS_DISTRO=humble` を付けます。位置指令を送る場合は、機体YAMLを実機に合わせて `TORQUE=true` を付けて起動します。個別の機体YAMLは `TOPOARM_CONFIG` で指定できます（コンテナ内では `/workspace/config/` 配下）。
+
+U2D2はホストとコンテナの両方で `/dev/u2d2-follower` を使います。パンチルト付きは機体YAMLに `modules: [pan_tilt]` を指定します。
 
 ### `ros2_ws/src` にクローンして起動する場合
 
