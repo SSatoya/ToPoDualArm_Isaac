@@ -355,14 +355,27 @@ bool DynamixelHandler::read_all(bool full) {
                                                   AddrX::position_trajectory,   AddrX::velocity_trajectory};
     static const std::vector<DynamixelAddress> motion{AddrX::present_position, AddrX::present_velocity,
                                                       AddrX::present_current};
+    static const std::vector<DynamixelAddress> torque{AddrX::torque_enable};
+    const auto complete = [&](const auto &readings, size_t count) {
+        if (!transport_->healthy() || readings.size() != dxls.size())
+            return fail(BusError::Incomplete, -1, "読出し周期が欠落しました");
+        for (const auto &d : dxls) {
+            const auto it = readings.find(d.config.id);
+            if (it == readings.end() || it->second.size() != count)
+                return fail(BusError::Incomplete, d.config.id, "IDまたは項目が欠落しました");
+        }
+        return true;
+    };
     const auto &addresses = full ? diagnostics : motion;
     const auto values = transport_->sync_read(addresses, dxl_ids);
-    if (!transport_->healthy() || values.size() != dxls.size())
-        return fail(BusError::Incomplete, -1, "読出し周期が欠落しました");
-    for (const auto &d : dxls) {
-        const auto it = values.find(d.config.id);
-        if (it == values.end() || it->second.size() != addresses.size())
-            return fail(BusError::Incomplete, d.config.id, "IDまたは項目が欠落しました");
+    if (!complete(values, addresses.size()))
+        return false;
+    std::map<uint8_t, std::vector<int64_t>> torque_values;
+    // Torque Enableだけを別に読み、位置までの未使用レジスタを転送しない。
+    if (!full && !transport_->hardware_error()) {
+        torque_values = transport_->sync_read(torque, dxl_ids);
+        if (!complete(torque_values, torque.size()))
+            return false;
     }
     // 欠測がないことを先に確認し、異常IDをすべて保存する。異常値は公開状態へ混ぜない。
     if (!full && transport_->hardware_error()) {
@@ -390,6 +403,7 @@ bool DynamixelHandler::read_all(bool full) {
             addresses[0].pulse2val(v[0], d.state.model_number) * d.config.multiplier + d.config.offset;
         d.state.velocity = addresses[1].pulse2val(v[1], d.state.model_number) * d.config.multiplier;
         d.state.current = addresses[2].pulse2val(v[2], d.state.model_number) * 0.001;
+        d.state.torque_enabled = full ? v[6] : torque_values.at(d.config.id)[0];
         d.state.valid = 1.0;
         d.state.age = 0.0;
         if (!full) {
@@ -401,7 +415,6 @@ bool DynamixelHandler::read_all(bool full) {
         d.state.pwm = addresses[3].pulse2val(v[3], d.state.model_number);
         d.state.voltage = static_cast<double>(v[4]) * 0.1;
         d.state.temperature = v[5];
-        d.state.torque_enabled = v[6];
         d.state.hardware_error = v[7];
         d.state.realtime_tick = v[8];
         d.state.goal_position_readback =

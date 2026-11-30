@@ -1,7 +1,6 @@
 # パスはこのファイルからの相対指定。
 robot:
   hardware: ../config/hardware/follower.yaml
-  port: /dev/topoarm-unconfigured  # U2D2のシリアルポートに置き換える。
   hardware_verified: true
 cameras:
   left: 0

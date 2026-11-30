@@ -16,10 +16,9 @@ cd demo
 uv sync --managed-python --python 3.12
 ```
 
-U2D2とカメラを接続し、ポート名とカメラIDを確認します。
+U2D2のポートは [U2D2の接続と設定](../u2d2.md#mac) で確認します。USBカメラのIDは次のコマンドで確認します。
 
 ```sh
-uv run python -m serial.tools.list_ports -v
 uv run python - <<'PY'
 from AVFoundation import AVCaptureDevice, AVMediaTypeVideo, AVMediaTypeMuxed
 
@@ -29,7 +28,7 @@ for media in (AVMediaTypeVideo, AVMediaTypeMuxed):
 PY
 ```
 
-[demo.yaml](demo.yaml) の `robot.port` にフォロワーの `/dev/cu.usbserial-…`、`cameras.left` と `cameras.right` に対応するカメラIDを文字列で指定します。
+[demo.yaml](demo.yaml) に `robot.port` を追加してフォロワーの `/dev/cu.usbserial-…` を指定します。`cameras.left` と `cameras.right` にはカメラIDを文字列で指定します。
 
 ### Linuxの場合
 
@@ -40,14 +39,15 @@ cd demo
 uv sync --managed-python --python 3.12
 ```
 
-U2D2とカメラを接続し、デバイスパスを確認します。
+U2D2は機体YAMLの固定名を使います。 [LinuxのU2D2設定](../u2d2.md#linux)
+
+USBカメラのデバイスパスは次のコマンドで確認します。
 
 ```sh
-ls -l /dev/serial/by-id/
 ls -l /dev/v4l/by-path/*-video-index0
 ```
 
-[demo.yaml](demo.yaml) の `robot.port` にフォロワーの `/dev/serial/by-id/…`、`cameras.left` と `cameras.right` に各カメラの `/dev/v4l/by-path/…-video-index0` を指定します。
+[demo.yaml](demo.yaml) の `cameras.left` と `cameras.right` に各カメラの `/dev/v4l/by-path/…-video-index0` を指定します。
 
 ### パンチルトを使う場合
 
@@ -96,7 +96,7 @@ uv run demo record config/glove.yaml
 
 ### 4. U2D2リーダー
 
-`leader.port` にリーダー側のU2D2ポートを設定します。物理リーダーを動かしてフォロワーを操作します。 [config/u2d2.yaml](config/u2d2.yaml)
+物理リーダーでフォロワーを操作します。Macでは `leader.port` にリーダーの `/dev/cu.usbserial-…` を指定します。 [config/u2d2.yaml](config/u2d2.yaml)
 
 ```sh
 uv run demo record config/u2d2.yaml
@@ -163,7 +163,7 @@ with Device("path/to/follower.yaml", role="follower", hardware_verified=True) as
 
 既定の通信設定は2 Mbps、Return Delay Timeはレジスタ値 `10`（20 µs）です。`startup_configuration: apply` では、全IDと型番を確認し、トルクOFFでEEPROMの差分を適用します。駆動開始時にはフォロワーの現在位置を目標にします。
 
-`connection.latency_timer` の単位はミリ秒です。MacではSDKが `IOSSDATALAT` でドライバに受信遅延を設定します。状態読み取りは `teleop` が既定です。温度や電圧を含む詳細な診断値が毎周期必要な場合は `read_profile="bam"` を指定します。
+`connection.latency_timer` の単位はミリ秒です。MacではSDKが `IOSSDATALAT` で受信遅延を設定します。既定の `teleop` は位置・速度・電流・トルク状態を毎周期読み、詳細診断は起動時と異常時に行います。詳細値を毎周期読むには `read_profile="bam"` を指定します。
 
 C++ SDKを単体でビルドする場合は、リポジトリ直下で実行します。
 

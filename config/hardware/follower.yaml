@@ -1,7 +1,7 @@
 # 300 mmフォロワーの共通設定。
 hardware_verified: true
 connection:
-  port: /dev/topoarm-unconfigured
+  port: /dev/u2d2-follower
   baud_rate: 2000000
   latency_timer: 2
 model: 300mm

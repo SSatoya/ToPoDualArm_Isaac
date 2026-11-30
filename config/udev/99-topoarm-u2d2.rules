@@ -1,0 +1,5 @@
+# U2D2_LEADER_SERIALとU2D2_FOLLOWER_SERIALを用途ごとのシリアル番号に置き換える。
+ACTION=="add|change", SUBSYSTEM=="tty", KERNEL=="ttyUSB[0-9]*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="U2D2_LEADER_SERIAL", GROUP="dialout", MODE="0660", SYMLINK+="u2d2-leader"
+ACTION=="add|change", SUBSYSTEM=="tty", KERNEL=="ttyUSB[0-9]*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="U2D2_FOLLOWER_SERIAL", GROUP="dialout", MODE="0660", SYMLINK+="u2d2-follower"
+# FTDIのlatency_timerはttyの親にあるusb-serialデバイスへ設定する（ms）。
+ACTION=="add|change", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTRS{serial}=="U2D2_LEADER_SERIAL|U2D2_FOLLOWER_SERIAL", ATTR{latency_timer}="2"

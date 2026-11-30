@@ -11,6 +11,7 @@ YUBI Gloveと組み合わせて導入する場合は、[ToPoDualArm-Max フィ�
 ## サンプル
 
 - [V-Sido接続方法・通信仕様](v-sido.md)
+- [U2D2の接続と設定](u2d2.md)
 - [ACT模倣学習デモ](demo/README.md)
 - [ROS2](ros2/README.md)
 
