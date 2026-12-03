@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterFile
 from launch_ros.substitutions import FindPackageShare
@@ -48,10 +48,12 @@ def start(context, model, arguments):
 def generate_launch_description():
     model = FindPackageShare("topoarm_description")
     defaults = {
-        "config_file": PathJoinSubstitution([model, "config", "hardware", "follower.yaml"]),
-        "use_fake_hardware": "false",
+        "config_file": EnvironmentVariable(
+            "TOPOARM_CONFIG", default_value=PathJoinSubstitution([model, "config", "hardware", "follower.yaml"])
+        ),
+        "use_fake_hardware": EnvironmentVariable("TOPOARM_USE_FAKE_HARDWARE", default_value="false"),
         "read_only": "false",
-        "torque": "false",
+        "torque": EnvironmentVariable("TOPOARM_TORQUE", default_value="false"),
         "hardware_verified": "true",
         "configure_devices": "false",
         "vsido_peer_address": "",
@@ -59,7 +61,8 @@ def generate_launch_description():
     }
     declarations = [DeclareLaunchArgument(name, default_value=value) for name, value in defaults.items()]
     declarations.extend([
-        DeclareLaunchArgument("backend", default_value="u2d2", choices=["u2d2", "vsido"]),
+        DeclareLaunchArgument("backend", default_value=EnvironmentVariable("TOPOARM_BACKEND", default_value="u2d2"),
+                              choices=["u2d2", "vsido"]),
         DeclareLaunchArgument("start_rviz", default_value="false"),
     ])
 

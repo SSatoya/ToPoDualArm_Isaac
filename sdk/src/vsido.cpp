@@ -63,7 +63,7 @@ int wire_count(const Joint &joint, double position) {
 }
 } // namespace
 
-std::vector<VsidoAxisSample> decode_vsido_status(std::string_view payload) {
+std::vector<VsidoAxisSample> decode_vsido_status(std::string_view payload, const std::vector<int> &status_ids) {
     constexpr std::array<std::string_view, 6> labels{"vsd", "id", "agl", "obj", "vel", "cur"};
     std::unordered_map<std::string_view, std::vector<double>> rows;
     while (!payload.empty()) {
@@ -71,7 +71,9 @@ std::vector<VsidoAxisSample> decode_vsido_status(std::string_view payload) {
         auto line = payload.substr(0, newline);
         payload = newline == payload.npos ? std::string_view{} : payload.substr(newline + 1);
         const auto comma = line.find(',');
-        const auto label = trim(line.substr(0, comma));
+        auto label = trim(line.substr(0, comma));
+        if (label == "obj_agl")
+            label = "obj";
         if (std::find(labels.begin(), labels.end(), label) == labels.end())
             continue;
         if (!rows.try_emplace(label).second)
@@ -84,6 +86,8 @@ std::vector<VsidoAxisSample> decode_vsido_status(std::string_view payload) {
             values.push_back(number(line.substr(0, line.find(','))));
         }
     }
+    if (!rows.count("id") && !status_ids.empty())
+        rows.emplace("id", std::vector<double>(status_ids.begin(), status_ids.end()));
     if (!rows.count("vsd") || !rows.count("id") || !rows.count("agl") || !rows.count("obj") ||
         rows.at("id").empty() || rows.at("id").size() > 253)
         throw std::invalid_argument("V-Sidoの状態行が不足しています");
@@ -107,24 +111,124 @@ std::vector<VsidoAxisSample> decode_vsido_status(std::string_view payload) {
     return samples;
 }
 
+VsidoSocket::VsidoSocket(const std::string &bind_address, const std::string &peer_address,
+                         int receive_port, int command_port)
+    : receive_port_(receive_port), command_port_(command_port) {
+    in_addr address{};
+    if (inet_pton(AF_INET, bind_address.c_str(), &address) != 1 ||
+        receive_port < 1 || receive_port > 65535 || command_port < 1 || command_port > 65535)
+        throw std::invalid_argument("V-SidoのUDP接続設定が不正です");
+    local_ = address.s_addr;
+    if (!peer_address.empty()) {
+        if (inet_pton(AF_INET, peer_address.c_str(), &address) != 1 || address.s_addr == INADDR_ANY ||
+            address.s_addr == INADDR_BROADCAST)
+            throw std::invalid_argument("V-Sidoのpeer_addressには機器のIPv4アドレスが必要です");
+        peer_ = address.s_addr;
+    }
+}
+
+VsidoSocket::~VsidoSocket() { close(); }
+
+void VsidoSocket::open(size_t startup_zero_count) {
+    if (is_open())
+        throw std::runtime_error("V-Sidoは接続済みです");
+    if (startup_zero_count > 253 || (startup_zero_count && peer_ == 0))
+        throw std::invalid_argument("V-Sidoの初回送信設定が不正です");
+    sockaddr_in local{};
+    local.sin_family = AF_INET;
+    local.sin_port = htons(receive_port_);
+    local.sin_addr.s_addr = local_;
+    fd_ = ::socket(AF_INET, SOCK_DGRAM, 0);
+    const int enabled = 1;
+    if (fd_ < 0 || fcntl(fd_, F_SETFL, O_NONBLOCK) < 0 ||
+        setsockopt(fd_, SOL_SOCKET, SO_TIMESTAMP, &enabled, sizeof(enabled)) < 0 ||
+        bind(fd_, reinterpret_cast<const sockaddr *>(&local), sizeof(local)) < 0) {
+        const int error = errno;
+        close();
+        throw std::runtime_error(std::string("V-SidoのUDP受信ポートを開けません: ") + std::strerror(error));
+    }
+    if (startup_zero_count) {
+        std::string payload(2 * startup_zero_count - 1, '0');
+        for (size_t i = 1; i < payload.size(); i += 2)
+            payload[i] = ',';
+        if (!send(payload)) {
+            close();
+            throw std::runtime_error("V-Sidoの初回UDPを送信できません");
+        }
+    }
+}
+
+void VsidoSocket::close() {
+    if (is_open())
+        ::close(fd_);
+    fd_ = -1;
+}
+
+void VsidoSocket::wait(int timeout_ms) const {
+    pollfd event{fd_, POLLIN, 0};
+    poll(&event, 1, timeout_ms);
+}
+
+bool VsidoSocket::send(std::string_view payload) const {
+    sockaddr_in peer{};
+    peer.sin_family = AF_INET;
+    peer.sin_port = htons(command_port_);
+    peer.sin_addr.s_addr = peer_;
+    const auto sent = sendto(fd_, payload.data(), payload.size(), 0,
+                             reinterpret_cast<const sockaddr *>(&peer), sizeof(peer));
+    return sent >= 0 && size_t(sent) == payload.size();
+}
+
+std::optional<VsidoSocket::Datagram> VsidoSocket::receive() {
+    alignas(cmsghdr) std::array<char, CMSG_SPACE(sizeof(timeval))> ancillary{};
+    sockaddr_in source{};
+    iovec iov{buffer_.data(), buffer_.size()};
+    msghdr message{};
+    message.msg_name = &source;
+    message.msg_namelen = sizeof(source);
+    message.msg_iov = &iov;
+    message.msg_iovlen = 1;
+    message.msg_control = ancillary.data();
+    message.msg_controllen = ancillary.size();
+    const auto bytes = recvmsg(fd_, &message, 0);
+    if (bytes < 0) {
+        if (errno == EAGAIN || errno == EWOULDBLOCK)
+            return std::nullopt;
+        if (errno == EINTR)
+            return Datagram{};
+        throw std::runtime_error("V-SidoのUDP受信に失敗しました");
+    }
+    if ((peer_ != 0 && source.sin_addr.s_addr != peer_) || bytes == 0 ||
+        (message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)))
+        return Datagram{};
+    for (auto *c = CMSG_FIRSTHDR(&message); c; c = CMSG_NXTHDR(&message, c)) {
+        if (c->cmsg_level != SOL_SOCKET || c->cmsg_type != SCM_TIMESTAMP || c->cmsg_len < CMSG_LEN(sizeof(timeval)))
+            continue;
+        timeval received{}, now{};
+        std::memcpy(&received, CMSG_DATA(c), sizeof(received));
+        gettimeofday(&now, nullptr);
+        const double age = double(now.tv_sec - received.tv_sec) + double(now.tv_usec - received.tv_usec) * 1e-6;
+        if (age >= 0)
+            return Datagram{std::string_view(buffer_.data(), size_t(bytes)), age};
+        break;
+    }
+    return Datagram{};
+}
+
 VsidoSession::VsidoSession(VsidoConfig config)
     : config_(std::move(config)), joints_(make_joints(config_.joints)),
       limiter_(joints_, config_.options, [](const Joint &joint, double position) {
           return joint_position(joint, wire_count(joint, position) * rads_per_count);
-      }) {
+      }), socket_(config_.bind_address, config_.peer_address, config_.receive_port, config_.command_port) {
     validate_settings(joints_, config_.options);
-    in_addr address{};
-    if (inet_pton(AF_INET, config_.peer_address.c_str(), &address) != 1 || address.s_addr == INADDR_ANY ||
-        address.s_addr == INADDR_BROADCAST)
+    if (config_.peer_address.empty())
         throw std::invalid_argument("V-Sidoのpeer_addressには機器のIPv4アドレスが必要です");
-    peer_ = address.s_addr;
-    if (inet_pton(AF_INET, config_.bind_address.c_str(), &address) != 1 ||
-        config_.receive_port < 1 || config_.receive_port > 65535 ||
-        config_.command_port < 1 || config_.command_port > 65535 ||
-        !std::isfinite(config_.timeout_s) || config_.timeout_s <= 0 || config_.timeout_s > 2)
+    if (!std::isfinite(config_.timeout_s) || config_.timeout_s <= 0 || config_.timeout_s > 2)
         throw std::invalid_argument("V-SidoのUDP接続設定が不正です");
     if (config_.options.configure_devices || (config_.options.torque && !config_.options.floor_enabled))
         throw std::invalid_argument("V-Sido実機指令には床保護が必要です。機器設定の書込みには対応していません");
+    if (config_.startup_zero && (config_.command_order.empty() || config_.command_order.size() > 253))
+        throw std::invalid_argument("V-Sidoの初回送信にはcommand_orderが必要です");
     if (!config_.options.torque)
         return;
     if (config_.command_order.size() != joints_.size())
@@ -158,32 +262,24 @@ bool VsidoSession::fail(const std::string &error) {
 }
 
 bool VsidoSession::configure(bool passive) {
-    if (socket_ >= 0)
+    if (socket_.is_open())
         return fail("V-Sidoは接続済みです");
     if (!config_.hardware_verified || !config_.options.verified)
         return fail("V-Sidoのhardware_verifiedの確認が必要です");
     failed_ = false;
     passive_ = passive;
     received_at_ = -std::numeric_limits<double>::infinity();
-    sockaddr_in local{};
-    local.sin_family = AF_INET;
-    local.sin_port = htons(config_.receive_port);
-    inet_pton(AF_INET, config_.bind_address.c_str(), &local.sin_addr);
-    socket_ = ::socket(AF_INET, SOCK_DGRAM, 0);
-    const int enabled = 1;
-    if (socket_ < 0 || fcntl(socket_, F_SETFL, O_NONBLOCK) < 0 ||
-        setsockopt(socket_, SOL_SOCKET, SO_TIMESTAMP, &enabled, sizeof(enabled)) < 0 ||
-        bind(socket_, reinterpret_cast<const sockaddr *>(&local), sizeof(local)) < 0) {
-        const std::string reason = std::strerror(errno);
+    try {
+        socket_.open(config_.startup_zero ? config_.command_order.size() : 0);
+    } catch (const std::exception &error) {
         close();
-        return fail("V-SidoのUDP受信ポートを開けません: " + reason);
+        return fail(error.what());
     }
     const double until = seconds() + 1.;
     while (seconds() < until && !failed_) {
         if (drain() && seconds() - received_at_ <= config_.timeout_s)
             return read();
-        pollfd event{socket_, POLLIN, 0};
-        poll(&event, 1, 10);
+        socket_.wait(10);
     }
     const auto reason = failed_ ? error_ : "V-Sidoの初期UDP状態を受信できません";
     close();
@@ -212,9 +308,7 @@ void VsidoSession::close() {
     deactivate();
     fresh_ = false;
     limiter_.clear();
-    if (socket_ >= 0)
-        ::close(socket_);
-    socket_ = -1;
+    socket_.close();
 }
 
 void VsidoSession::abort() {
@@ -224,45 +318,16 @@ void VsidoSession::abort() {
 
 bool VsidoSession::drain() {
     for (size_t packet = 0; packet < 32; ++packet) {
-        std::array<char, 4096> buffer{};
-        alignas(cmsghdr) std::array<char, CMSG_SPACE(sizeof(timeval))> ancillary{};
-        sockaddr_in source{};
-        iovec iov{buffer.data(), buffer.size()};
-        msghdr message{};
-        message.msg_name = &source;
-        message.msg_namelen = sizeof(source);
-        message.msg_iov = &iov;
-        message.msg_iovlen = 1;
-        message.msg_control = ancillary.data();
-        message.msg_controllen = ancillary.size();
-        const auto bytes = recvmsg(socket_, &message, 0);
-        if (bytes < 0) {
-            if (errno == EAGAIN || errno == EWOULDBLOCK)
-                break;
-            if (errno == EINTR)
-                continue;
-            return fail("V-SidoのUDP受信に失敗しました");
-        }
-        if (source.sin_addr.s_addr != peer_ || bytes == 0 || (message.msg_flags & (MSG_TRUNC | MSG_CTRUNC)))
-            continue;
-        double stamp = -std::numeric_limits<double>::infinity();
-        for (auto *c = CMSG_FIRSTHDR(&message); c; c = CMSG_NXTHDR(&message, c)) {
-            if (c->cmsg_level != SOL_SOCKET || c->cmsg_type != SCM_TIMESTAMP || c->cmsg_len < CMSG_LEN(sizeof(timeval)))
-                continue;
-            timeval received{};
-            std::memcpy(&received, CMSG_DATA(c), sizeof(received));
-            timeval now{};
-            gettimeofday(&now, nullptr);
-            // OSの到着時刻でキュー内に残った古いパケットを除外する。
-            const double age = double(now.tv_sec - received.tv_sec) + double(now.tv_usec - received.tv_usec) * 1e-6;
-            if (age >= 0 && age <= config_.timeout_s)
-                stamp = seconds() - age;
-            break;
-        }
-        if (stamp <= received_at_)
-            continue;
         try {
-            const auto samples = decode_vsido_status(std::string_view(buffer.data(), size_t(bytes)));
+            const auto datagram = socket_.receive();
+            if (!datagram)
+                break;
+            if (datagram->payload.empty() || datagram->age_s > config_.timeout_s)
+                continue;
+            const double stamp = seconds() - datagram->age_s;
+            if (stamp <= received_at_)
+                continue;
+            const auto samples = decode_vsido_status(datagram->payload, config_.status_ids);
             std::array<const VsidoAxisSample *, 254> by_id{};
             for (const auto &sample : samples)
                 by_id[sample.id] = &sample;
@@ -284,6 +349,8 @@ bool VsidoSession::drain() {
             received_at_ = stamp;
         } catch (const std::invalid_argument &) {
             // 壊れたパケットで正常状態の鮮度を延長しない。
+        } catch (const std::runtime_error &error) {
+            return fail(error.what());
         }
     }
     return true;
@@ -292,7 +359,7 @@ bool VsidoSession::drain() {
 bool VsidoSession::read() {
     if (failed_)
         return false;
-    if (socket_ < 0)
+    if (!socket_.is_open())
         return fail("V-Sidoが未接続です");
     read_start = seconds();
     if (!drain())
@@ -343,14 +410,9 @@ bool VsidoSession::write() {
     write_start = seconds();
     if (write_start - received_at_ > config_.timeout_s)
         return fail("V-SidoのUDP状態が途絶したため指令を停止しました");
-    sockaddr_in peer{};
-    peer.sin_family = AF_INET;
-    peer.sin_port = htons(config_.command_port);
-    peer.sin_addr.s_addr = peer_;
-    const auto sent = sendto(socket_, payload.data(), payload.size(), 0,
-                             reinterpret_cast<const sockaddr *>(&peer), sizeof(peer));
+    const bool sent = socket_.send(payload);
     write_end = seconds();
-    if (sent < 0 || size_t(sent) != payload.size())
+    if (!sent)
         return fail("V-SidoのUDP位置指令を送信できません");
     limiter_.commit(joints_);
     write_ok = 1;

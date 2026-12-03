@@ -8,6 +8,7 @@ from lerobot_teleoperator_yubi.gripper import GripperInput
 from lerobot_teleoperator_yubi.joints import GRIPPERS, NECK, SIDES
 from topoarm_recording import ROOT
 from topoarm_recording.config import read_config, settings
+from topoarm_recording.joint_reader import JointReader
 from topoarm_sdk import Device
 
 
@@ -101,8 +102,10 @@ def inputs(mode, cfg, cleanup, pose, names, hardware, leader_config, *,
         transform = LeaderFollowerTransform({k: k for k in names}, neck_mode=neck_mode)
         if not set(transform.source_joints) <= set(leader.joints):
             raise ValueError("リーダーの関節設定がフォロワーと一致しません")
-        cleanup.enter_context(leader)
-        return lambda index, state: transform.targets(leader.read().position)
+        reader = cleanup.enter_context(JointReader(leader))
+        if not reader.ready.wait(3.):
+            raise RuntimeError(reader.error or "リーダーの関節状態を待機中")
+        return lambda index, state: transform.targets(reader.position())
     if mode in ("meta", "quest"):
         from lerobot_teleoperator_yubi.processor import YubiActionStep
         robot = SimpleNamespace(type="topoarm", joints=names, config_file=str(hardware))

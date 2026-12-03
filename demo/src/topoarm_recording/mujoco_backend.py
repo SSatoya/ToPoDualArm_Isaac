@@ -8,7 +8,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 from topoarm_sdk import OfflineLimiter, load_config
-from topoarm_sdk._session import PositionSession
+from topoarm_sdk._session import PositionSession, State
 import yaml
 
 from topoarm_recording import ROOT
@@ -208,7 +208,7 @@ class MujocoBackend(PositionSession):
         return self._frames[0]
 
     def _read(self):
-        return dict(zip(self.joints, self.data.qpos[self.qpos], strict=True)), time.monotonic_ns()
+        return State(dict(zip(self.joints, self.data.qpos[self.qpos], strict=True)), time.monotonic_ns(), True)
 
     def _command(self, targets):
         measured = self.data.qpos[self.qpos]

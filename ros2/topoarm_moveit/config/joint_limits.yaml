@@ -1,20 +1,30 @@
-# 速度上限はURDFを使用。加速度上限はfakeのMoveIt計画用（rad/s²）。
+# 速度上限はROBOTISの11.1 V無負荷仕様（rad/s）。加速度上限は計画用（rad/s²）。
+default_velocity_scaling_factor: 1.0
+default_acceleration_scaling_factor: 1.0
 joint_limits:
-  L_joint1: &acceleration {has_acceleration_limits: true, max_acceleration: 1.0}
-  L_joint2: *acceleration
-  L_joint3: *acceleration
-  L_joint4: *acceleration
-  L_joint5: *acceleration
-  L_joint6: *acceleration
-  L_joint7: *acceleration
-  R_joint1: *acceleration
-  R_joint2: *acceleration
-  R_joint3: *acceleration
-  R_joint4: *acceleration
-  R_joint5: *acceleration
-  R_joint6: *acceleration
-  R_joint7: *acceleration
-  L_gripper_joint: *acceleration
-  R_gripper_joint: *acceleration
-  neck_pan_joint: *acceleration
-  neck_tilt_joint: *acceleration
+  L_joint1: &xm540_w270
+    has_velocity_limits: true
+    max_velocity: 2.932153 # 28 rpm
+    has_acceleration_limits: true
+    max_acceleration: 1.0
+  L_joint2: *xm540_w270
+  L_joint3: *xm540_w270
+  L_joint4: &xm430_w350
+    has_velocity_limits: true
+    max_velocity: 4.502949 # 43 rpm
+    has_acceleration_limits: true
+    max_acceleration: 1.0
+  L_joint5: *xm430_w350
+  L_joint6: *xm430_w350
+  L_joint7: *xm430_w350
+  R_joint1: *xm540_w270
+  R_joint2: *xm540_w270
+  R_joint3: *xm540_w270
+  R_joint4: *xm430_w350
+  R_joint5: *xm430_w350
+  R_joint6: *xm430_w350
+  R_joint7: *xm430_w350
+  L_gripper_joint: *xm430_w350
+  R_gripper_joint: *xm430_w350
+  neck_pan_joint: *xm430_w350
+  neck_tilt_joint: *xm430_w350

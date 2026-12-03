@@ -9,6 +9,9 @@ class State:
     position: dict[str, float]
     monotonic_ns: int
     valid: bool
+    goal: dict[str, float] | None = None
+    leader_position: dict[str, float] | None = None
+    raw: str | None = None
 
 
 class PositionSession:
@@ -39,13 +42,14 @@ class PositionSession:
     def read(self):
         self._connected()
         self._stamp = None
-        q, stamp = self._read()
+        state = self._read()
+        q, stamp = state.position, state.monotonic_ns
         if set(q) != set(self.joints) or not all(math.isfinite(v) for v in q.values()):
             raise RuntimeError("有効な全軸の状態がありません")
         if not 0 <= time.monotonic_ns() - stamp <= self.timeout * 1e9:
             raise TimeoutError("実測状態が古くなっています")
         self._stamp = stamp
-        return State(q, stamp, True)
+        return state
 
     def enable(self):
         self._connected()

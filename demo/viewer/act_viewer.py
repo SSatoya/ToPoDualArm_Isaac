@@ -17,8 +17,9 @@ import yaml
 from lerobot.configs.policies import PreTrainedConfig
 from lerobot.policies.factory import get_policy_class, make_pre_post_processors
 from topoarm_recording.config import inference_config
+from topoarm_recording.inference_log import InferenceLog
 from topoarm_recording.mac_cameras import CameraStreams
-from topoarm_sdk import Device, VsidoDevice
+from topoarm_sdk import Device
 
 from camera_window import CAMERA_TITLES, CameraWindow
 
@@ -143,7 +144,8 @@ class BoxpackPolicy:
         started = time.monotonic()
         obs = {"observation.state":torch.tensor([state[n] for n in self.state_names], dtype=torch.float32)}
         for s in self.views:
-            obs["observation.images."+s] = torch.from_numpy(images[s]).permute(2,0,1).float().div_(255.)
+            image = cv2.resize(images[s], (320, 240), interpolation=cv2.INTER_AREA)
+            obs["observation.images."+s] = torch.from_numpy(image).permute(2,0,1).float().div_(255.)
         if self.kind == "smolvla":
             if not isinstance(task, str) or not task.strip():
                 raise ValueError("SmolVLAの指示文が空です")
@@ -167,7 +169,7 @@ def run_inference(config_path, *, backend="hardware"):
         robot = MujocoBackend(cfg["robot"]["path"])
         connection_name = "MuJoCo"
     elif cfg["backend"] == "vsido":
-        robot = VsidoDevice(**cfg["robot"])
+        robot = Device(cfg["robot"], backend="vsido")
         connection_name = "V-Sido"
     else:
         robot = Device(**cfg["robot"], role="follower", read_profile="teleop")
@@ -215,6 +217,12 @@ def run_inference(config_path, *, backend="hardware"):
     is_act = model.kind == "act"
     if is_act:
         print(f"ACTチャンク平滑化 {'ON' if ensemble else 'OFF'}", flush=True)
+    log_root = cfg.get("log_root")
+    if log_root is not None and (not isinstance(log_root, str) or not log_root.strip()):
+        raise ValueError("log_rootには推論ログの保存先を指定してください")
+    if log_root is not None:
+        log_root = (folder / log_root).resolve()
+        print(f"推論ログ保存先 {log_root}", flush=True)
 
     target_label = "MuJoCo" if simulated else "実機"
     image_source = "MuJoCoの描画画像" if simulated else "実画像"
@@ -244,11 +252,9 @@ def run_inference(config_path, *, backend="hardware"):
         ttk.Checkbutton(view.controls, text="チャンク平滑化", variable=smooth_check,
                         command=lambda: controls.put(smooth_check.get())).pack(side="left")
     status = (f"{connection_name}接続中", False)
-    display_images = {}
-    connected = threading.Event()
 
     def control(streams):
-        nonlocal status, display_images
+        nonlocal status
         index = 0
         selected = index
         model = models[index]
@@ -260,7 +266,6 @@ def run_inference(config_path, *, backend="hardware"):
         chunks = deque(maxlen=3 if is_act else 1)
         next_infer = next_switch = 0.
         infer_ms = None
-        last_stamps, resized = {}, {}
         reported_cameras = False
         reported_sim_command = False
         hold_after_gap = camera_hold = False
@@ -278,11 +283,16 @@ def run_inference(config_path, *, backend="hardware"):
                     if quit_event.wait(3):
                         return
                 else:
-                    connected.set()
                     break
             if quit_event.is_set():
                 return
             executor = resources.enter_context(ThreadPoolExecutor(max_workers=2 if choices else 1))
+            log = None
+            if log_root is not None:
+                # 推論開始から停止までの観測・予測・指令を、原因調査用に保存する。
+                log = InferenceLog(log_root, robot.joints, hz=model.hz, replan_hz=rate,
+                                   config={"path": config_path, "models": list(choices or [model_label])})
+                resources.callback(log.close)
             try:
                 deadline = time.monotonic()
                 while not quit_event.is_set():
@@ -310,15 +320,13 @@ def run_inference(config_path, *, backend="hardware"):
                         continue
                     raw, stamps, _ = streams.latest_per_camera()
                     now = time.monotonic()
-                    for s, frame in raw.items():
-                        if stamps[s] != last_stamps.get(s):
-                            resized[s] = cv2.resize(frame,(320,240),interpolation=cv2.INTER_AREA)
-                    last_stamps = stamps
-                    display_images = {s:resized[s] for s in raw if now-stamps[s] <= .15}
+                    phase = target = None
+                    if log is not None:
+                        log.running(active, names[index] if choices else model_label)
                     # 各カメラの最新画像を独立に使う。1秒は取得スレッドの再接続基準と同じ。
                     missing = [s for s in model.views if s not in raw or now - stamps[s] > 1.]
                     fresh = not missing
-                    if not reported_cameras and len(display_images) == len(devices):
+                    if not reported_cameras and fresh:
                         camera_names = "・".join(view.titles.values())
                         image_label = "描画画像、全関節の状態を取得" if simulated else "実画像、全関節の実測を受信"
                         print(f"{camera_names}の{image_label}", flush=True)
@@ -358,6 +366,17 @@ def run_inference(config_path, *, backend="hardware"):
                             index = selected
                             model = models[index]
                             infer_ms = None
+                    if requested and active and selected != index and initial_poses[selected] is not None:
+                        # 学習データの開始姿勢から外れた状態で次のモデルを始めない。
+                        index = selected
+                        model = models[index]
+                        infer_ms = None
+                        generation += 1
+                        chunks.clear()
+                        blend = switching = None
+                        next_infer = 0.
+                        move = InitialPoseMove(initial_poses[index])
+                        print(f"ACTモデル切り替え {names[index]}・初期姿勢へ移動", flush=True)
                     if requested and not active:
                         pose = initial_poses[index]
                         if not enabled:
@@ -400,6 +419,7 @@ def run_inference(config_path, *, backend="hardware"):
                     if move is not None and now >= next_infer:
                         target, outcome = move.update(state, time.monotonic())
                         last_command = robot.command(target)
+                        phase = "move"
                         if outcome == "ready":
                             print(f"初期姿勢に到達・{model.label}推論開始", flush=True)
                             move = None
@@ -429,6 +449,9 @@ def run_inference(config_path, *, backend="hardware"):
                                 stamp = time.monotonic() if model.kind == "smolvla" and not chunks else issued_stamp
                                 chunks.append((stamp, result))
                                 notice = ""
+                            if log is not None:
+                                log.prediction(issued_stamp, time.monotonic(), infer_ms, issued_index,
+                                               active and fresh, *issued_inputs, result)
                     now = time.monotonic()
                     if switching is not None and switching.done():
                         candidate = switching
@@ -450,13 +473,18 @@ def run_inference(config_path, *, backend="hardware"):
                                     blend = (now, last_command if last_command is not None else state)
                                     infer_ms = duration_ms
                                     next_infer = switch_stamp + 1/rate
+                                    if log is not None:
+                                        log.prediction(switch_stamp, now, duration_ms, index, True,
+                                                       *switch_inputs, result)
                                     print(f"ACTモデル切り替え {names[index]}", flush=True)
                     if move is None and fresh:
                         policy_index = index if warmed else warmup_index
-                        images = {s:resized[s] for s in model.views}
+                        images = {s:raw[s] for s in model.views}
+                        inputs = (state, images, {s: stamps[s] for s in model.views})
                         if (pending is None and now >= next_infer
                                 and (switching is None or policy_index != switch_index)):
                             issued_generation, issued_stamp, issued_index = generation, now, policy_index
+                            issued_inputs = inputs
                             predictor = models[policy_index]
                             language = {"task": tasks[policy_index]} if model.kind == "smolvla" else {}
                             pending = executor.submit(predictor.predict, images, state, **language)
@@ -464,12 +492,14 @@ def run_inference(config_path, *, backend="hardware"):
                         if (active and selected != index and switching is None and now >= next_switch
                                 and (pending is None or selected != issued_index)):
                             switch_generation, switch_stamp, switch_index = generation, now, selected
+                            switch_inputs = inputs
                             switching = executor.submit(models[selected].predict, images, state)
                     if move is None and active and chunks:
                         action = action_at(chunks, now, model.hz, smooth=smooth)
                         if action is None:
                             last_command = robot.command(robot.read().position)
                             blend = None
+                            phase = "hold"
                         else:
                             by_name = dict(zip(model.action_names, action, strict=True))
                             if blend is not None:
@@ -481,9 +511,14 @@ def run_inference(config_path, *, backend="hardware"):
                                     weight = phase*phase * (3. - 2.*phase)
                                     by_name = {n: origin[n] + weight*(by_name[n] - origin[n]) for n in robot.joints}
                             last_command = robot.command({n:by_name[n] for n in robot.joints})
+                            phase, target = "act", by_name
                             if simulated and not reported_sim_command:
                                 print(f"MuJoCoに{model.label}の{len(last_command)}軸指令を適用", flush=True)
                                 reported_sim_command = True
+                    if log is not None and active:
+                        log.tick(now, phase or "wait", index, smooth, [stamp for stamp, _ in chunks], state,
+                                 target, last_command if phase else None,
+                                 {joint.name: joint.current for joint in getattr(robot, "last_states", ())})
                     if missing:
                         camera_names = "・".join(view.titles[s] for s in missing)
                         msg = f"{camera_names}の映像再接続中・" + ("姿勢保持" if active else f"{target_label}指令OFF")
@@ -525,14 +560,10 @@ def run_inference(config_path, *, backend="hardware"):
         ready_reported = False
         def refresh():
             nonlocal ready_reported
-            if connected.is_set():
-                view.display(display_images)
-            else:
-                if not simulated:
-                    streams.reconnect_stale()
-                frames = streams.preview()
-                view.display({side: cv2.resize(frame, (320, 240), interpolation=cv2.INTER_AREA)
-                              for side, frame in frames.items()})
+            frames, stamps, _ = streams.latest_per_camera()
+            now = time.monotonic()
+            view.display({side: cv2.resize(frame, (320, 240), interpolation=cv2.INTER_AREA)
+                          for side, frame in frames.items() if now - stamps[side] <= .15})
             rates = streams.frame_rates()
             for s,title in view.titles.items():
                 hz = rates.get(s)

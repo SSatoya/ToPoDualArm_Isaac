@@ -2,5 +2,7 @@ input: vsido
 vsido:
   sender: 192.168.4.40
   port: 8886
+  startup_zero: true  # バイラテラルモードで使う。
+  gripper_closed_deg: {right: -5.4, left: 5.4}  # V-Sidoのリーダー角度。
   fps: 100
   bind: 0.0.0.0

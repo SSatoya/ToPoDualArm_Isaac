@@ -19,8 +19,11 @@ COPY models/300mm/ models/300mm/
 RUN source "/opt/ros/${ROS_DISTRO}/setup.bash" \
     && colcon build --base-paths ros2 --cmake-args -DCMAKE_BUILD_TYPE=Release
 
-RUN printf '%s\n' '#!/bin/bash' 'set -e' 'source "/opt/ros/${ROS_DISTRO}/setup.bash"' \
-    'source /workspace/install/setup.bash' 'exec "$@"' > /topoarm_entrypoint \
+RUN printf '%s\n' 'source "/opt/ros/${ROS_DISTRO}/setup.bash"' \
+    'source /workspace/install/setup.bash' > /topoarm_setup.bash \
+    && printf '\n%s\n' 'source /topoarm_setup.bash' >> /etc/bash.bashrc \
+    && printf '%s\n' '#!/bin/bash' 'set -e' 'source /topoarm_setup.bash' \
+    'exec "$@"' > /topoarm_entrypoint \
     && chmod +x /topoarm_entrypoint
 ENTRYPOINT ["/topoarm_entrypoint"]
 CMD ["bash"]

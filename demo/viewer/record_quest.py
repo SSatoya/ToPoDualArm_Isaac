@@ -3,7 +3,7 @@ import argparse
 from contextlib import ExitStack
 import csv
 from datetime import datetime
-import json
+from math import isfinite, radians
 from pathlib import Path
 from queue import SimpleQueue
 import sys
@@ -16,9 +16,10 @@ from draccus.utils import DecodingError
 import yaml
 
 from topoarm_recording.config import camera_devices, device_arguments, read_config, settings
-from topoarm_recording.episodes import Episodes
+from topoarm_recording.episode_writer import EpisodeWriter
 from topoarm_recording.inputs import QuestReader, calibrated_input, inputs, quest_configuration
-from topoarm_recording.vsido import VsidoReceiver
+from topoarm_recording.joint_reader import JointReader
+from topoarm_recording.vsido_episodes import MAX_INPUT_GAP_S, VsidoEpisodes
 from topoarm_recording import ROOT
 from topoarm_sdk import Device
 from camera_window import CAMERA_TITLES, CameraWindow
@@ -34,6 +35,7 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
         ik_hz=POSITION_FIRST_HZ, task_name=None, input_mode="quest", leader=None, vsido=None,
         backend="hardware"):
     simulated = backend == "mujoco"
+    is_vsido = input_mode == "vsido"
     devices = camera_devices(cameras, Path.cwd())
     camera_sides = tuple(side for side in CAMERA_TITLES if side in devices)
     connection = hardware if isinstance(hardware, dict) else {"path": hardware}
@@ -43,6 +45,20 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
         robot = MujocoBackend(connection["path"])
         robot.camera_views(camera_sides)
         fps = ik_hz = RECORD_HZ
+    elif is_vsido:
+        options = read_config(vsido)[0] if isinstance(vsido, (Path, str)) else (vsido or {}).copy()
+        closed_deg = options.pop("gripper_closed_deg", {})
+        if (not isinstance(closed_deg, dict) or not closed_deg.keys() <= {"right", "left"}
+                or any(type(value) not in (int, float) or not isfinite(value) for value in closed_deg.values())):
+            raise ValueError("gripper_closed_degには左右の閉じ角を度で指定してください")
+        gripper_closed = {side: radians(value) for side, value in closed_deg.items()}
+        fps = options.pop("fps", 100)
+        if type(fps) is not int or not 1 <= fps <= 100:
+            raise ValueError("V-Sidoの収録fpsは1〜100で指定してください")
+        robot = Device(connection["path"], backend="vsido", mode="bilateral",
+                       leader_path=ROOT.parent / "config/hardware/leader.yaml",
+                       peer_address=options.pop("sender", ""), bind_address=options.pop("bind", "0.0.0.0"),
+                       receive_port=options.pop("port", 8886), **options)
     else:
         robot = Device(**connection, role="follower", read_profile=read_profile)
         fps = 100
@@ -50,7 +66,6 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
     target_label = "MuJoCo" if simulated else "実機"
     input_label = INPUT_LABELS[input_mode]
     is_quest = input_mode == "quest"
-    is_vsido = input_mode == "vsido"
     is_glove = input_mode == "glove"
     teleop_config = direct_quest_pose = None
     view = CameraWindow(f"{target_label}・LeRobot収録 | {input_label}", camera_sides)
@@ -78,20 +93,28 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
         from topoarm_recording.mac_cameras import CameraStreams
         if is_quest:
             print(f"{target_label} IK: " + (f"位置優先・{ik_hz} Hz設定" if position_first else "位置・姿勢"), flush=True)
-        streams = robot if simulated else cleanup.enter_context(CameraStreams(devices))
-        follower = cleanup.enter_context(ExitStack())
+        native_jpeg = is_vsido and sys.platform == "linux"
+        if simulated:
+            streams = robot
+        elif native_jpeg:
+            streams = cleanup.enter_context(CameraStreams(devices, native_jpeg=True))
+        else:
+            streams = cleanup.enter_context(CameraStreams(devices))
+        follower = ExitStack()
         window.update_idletasks()
-        episodes = None
+        receiver = None
         if is_vsido:
             destination.mkdir(parents=True)
+            follower_joints = {joint.name: joint for joint in robot.cfg.joints}
+            episodes = VsidoEpisodes(destination / "vsido", robot.joints, fps, camera_sides,
+                                     follower_joints, robot.leader_ids, gripper_closed)
+            receiver = cleanup.enter_context(JointReader(robot, backlog=128))
+            print(f"V-Sido UDP受信開始、フォロワー {len(robot.joints)} 軸", flush=True)
         else:
-            episodes = Episodes(destination, robot.joints, fps=fps, hardware_timing=not simulated,
-                                bam=not simulated and robot.cfg.options.read_profile == "bam",
-                                camera_sides=camera_sides)
-            cleanup.callback(episodes.close)
-        udp = cleanup.enter_context(ExitStack())
-        receiver = None
-        packets = []
+            episodes = EpisodeWriter(destination, robot.joints, fps=fps, hardware_timing=not simulated,
+                                     bam=not simulated and robot.cfg.options.read_profile == "bam",
+                                     camera_sides=camera_sides)
+        cleanup.callback(episodes.close)
         conn = ExitStack()
         cleanup.callback(conn.close)
         def connect_input():
@@ -124,6 +147,7 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
         last_report = 0.
         sync_misses = {}
         camera_errors = {}
+        jpeg_reported = {}
         timing = cleanup.enter_context((destination/"control-timing.csv").open("w", buffering=1))
         timing.write("command_time,camera_gui_ms,prepare_ms,read_ms,quest_ms,write_ms,input_ok,"
                      "left_active,right_active,left_delta_rad,right_delta_rad,recording,left_ik_hold,right_ik_hold,"
@@ -136,41 +160,43 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
                            "target_x_m", "target_y_m", "target_z_m", "actual_x_m", "actual_y_m", "actual_z_m"))
         previous_action = None
         last_result = ""
+        reset_result = ""
         cached_stamps = {}
         resized = {}
 
-        def handle_buttons():
-            nonlocal start, last_result, world_requested, held, previous_action
-            while not events.empty():
-                key = events.get()
+        def handle_buttons(gesture=None):
+            nonlocal start, last_result, reset_result, world_requested, held, previous_action
+            if result := episodes.completed():
+                last_result = (f"保存済み {result.accepted} 件・直近 {result.frames} フレーム"
+                               if result.key == "A" else f"棄却 {result.frames} フレーム")
+                if result.dropped:
+                    last_result += f"・保存キューの欠落 {result.dropped}"
+                if reset_result:
+                    last_result += f"・{reset_result}"
+                    reset_result = ""
+                print(f"収録{result.key}: {last_result} ({episodes.root})", flush=True)
+                set_status(last_result)
+            while gesture is not None or not events.empty():
+                gesture_in_progress, gesture = gesture, None
+                key = events.get() if gesture_in_progress is None else gesture_in_progress[0]
                 if isinstance(key, bool):
                     world_requested = key
                     continue
-                if episodes is None:
+                if episodes.finishing or episodes.error:
                     continue
                 idle = episodes.task is None
-                frames = episodes.frames
-                if not idle and key == "A" and frames:
-                    set_status(f"{frames}フレームを保存中")
-                finished = episodes.button(key,task_text)
+                if gesture_in_progress is None:
+                    finished = episodes.button(key, task_text)
+                else:
+                    _, gesture_at, cutoff = gesture_in_progress
+                    finished = episodes.button(key, task_text, gesture_at=gesture_at, cutoff=cutoff)
+                    if key == "A" and not idle and not finished:
+                        print("収録A: ジェスチャー前のフレームがないため収録を継続", flush=True)
                 began = idle and episodes.task is not None
                 if finished:
-                    if is_vsido:
-                        if key == "A":
-                            journal = episodes.root / "udp-packets.jsonl"
-                            with journal.open("a") as file:
-                                for sample in packets:
-                                    file.write(json.dumps({
-                                        "episode_index": episodes.accepted - 1,
-                                        "received_monotonic_s": sample.received,
-                                        "leader_rad": sample.leader_rad,
-                                        "packet": sample.raw,
-                                    }, ensure_ascii=False) + "\n")
-                        packets.clear()
-                    last_result = (f"保存済み {episodes.accepted} 件・直近 {frames} フレーム"
-                                   if key == "A" else f"棄却 {frames} フレーム")
-                    print(f"収録{key}: {last_result} ({episodes.root})", flush=True)
-                    set_status(last_result)
+                    if key == "B" and not episodes.finishing:
+                        last_result = "待機中"
+                    set_status(episodes.status(last_result))
                 if began:
                     start = time.monotonic()
                     print("収録A: 開始", flush=True)
@@ -187,47 +213,39 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
                             print(f"MuJoCo {placement}: x={x:.3f} m, y={y:.3f} m, yaw={yaw:.1f}°", flush=True)
                         except RuntimeError as exc:
                             placement = str(exc)
-                        last_result = f"{last_result}・{placement}" if finished else placement
+                        if finished:
+                            reset_result = placement
+                        else:
+                            last_result = placement
                     set_status(f"{last_result}・初期姿勢へ復帰" if not began else "初期姿勢から収録開始")
+                    if finished:
+                        set_status(episodes.status(""))
                     return True
                 if finished:
                     # 保存中に届いた次の操作は、新しいカメラ時刻で処理する。
                     return True
             return False
 
-        def record_vsido(now, stamps, valid):
-            nonlocal receiver, retry, episodes
-            if receiver is None and now >= retry:
-                try:
-                    follower_ids = {joint.name: joint.id for joint in robot.cfg.joints}
-                    leader_hw = yaml.safe_load((ROOT.parent / "config/hardware/leader.yaml").read_text())
-                    leader_joints = {**leader_hw["joints"], **leader_hw.get("pan_tilt", {}).get("joints", {})}
-                    leader_ids = {name: joint["id"] for name, joint in leader_joints.items()}
-                    receiver = udp.enter_context(VsidoReceiver(vsido, follower_ids, leader_ids))
-                except (ValueError, OSError, yaml.YAMLError) as exc:
-                    set_status(f"UDP受信: {exc}")
-                    retry = now + 1.
-                else:
-                    episodes = Episodes(destination / "vsido", receiver.follower_ids, fps=receiver.fps,
-                                        hardware_timing=True, camera_sides=camera_sides)
-                    cleanup.callback(episodes.close)
-                    print(f"V-Sido UDP受信開始 ポート {receiver.port}、フォロワー {len(receiver.follower_ids)} 軸",
-                          flush=True)
-            if receiver is None:
-                return .05
-            sample = receiver.poll()
-            if sample and episodes.task is not None and all(valid.values()):
+        def record_vsido(stamps, valid):
+            samples = receiver.drain()
+            if not episodes.finishing and not episodes.error:
+                for sample in samples:
+                    if time.monotonic() - sample.monotonic_ns / 1e9 <= MAX_INPUT_GAP_S:
+                        if gesture := episodes.gesture(sample):
+                            handle_buttons(gesture)
+                            break
+            if samples and episodes.task is not None and all(valid.values()):
+                sample = samples[-1]
+                received = sample.monotonic_ns / 1e9
                 camera_times = tuple(stamps[side] for side in camera_sides)
-                if all(abs(sample.received - stamp) <= .06 for stamp in camera_times):
-                    host_times = (sample.received, sample.received, *camera_times)
-                    episodes.frame(resized, sample.position, sample.goal, host_times=host_times,
-                                   camera_valid=[valid[side] for side in camera_sides])
-                    packets.append(sample)
-            record_state = (f"収録中 {episodes.frames}フレーム" if episodes.task else (last_result or "待機中"))
+                if all(abs(received - stamp) <= .06 for stamp in camera_times):
+                    episodes.capture(sample, resized, camera_times)
+            record_state = (f"収録中 {episodes.buffered_frames}フレーム" if episodes.task else (last_result or "待機中"))
+            record_state = episodes.status(record_state)
             if receiver.error:
                 record_state += f"　{receiver.error}"
             set_status(record_state)
-            return 1 / receiver.fps
+            return 1 / fps
 
         def tick():
             nonlocal floor_limited
@@ -240,11 +258,13 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
                     robot.update()
                 else:
                     streams.reconnect_stale()
-                raw, stamps, valid = streams.latest_per_camera()
+                raw, stamps, valid = (streams.latest_per_camera(compressed=True) if native_jpeg
+                                      else streams.latest_per_camera())
                 fresh = all(valid.values())
                 for side, frame in raw.items():
                     if cached_stamps.get(side) != stamps[side]:
-                        resized[side] = cv2.resize(frame, (320,240), interpolation=cv2.INTER_AREA)
+                        resized[side] = (frame if isinstance(frame, bytes) else
+                                         cv2.resize(frame, (320,240), interpolation=cv2.INTER_AREA))
                         cached_stamps[side] = stamps[side]
                 for side, is_valid in valid.items():
                     if not is_valid:
@@ -261,11 +281,15 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
                             print(f"{side} カメラ状態 {diag['state']}、オープン {diag['opens']} 回"
                                   f"、直近のエラー {error}", flush=True)
                             camera_errors[side] = (diag["opens"], error)
+                        if native_jpeg and valid.get(side) and jpeg_reported.get(side) != diag.get("native_jpeg"):
+                            mode = "MJPEG直接保存" if diag.get("native_jpeg") else "RGBからJPEG保存"
+                            print(f"{side} カメラ {mode}", flush=True)
+                            jpeg_reported[side] = diag.get("native_jpeg")
                     last_report = now
                 if handle_buttons():
                     return 1 / fps
                 if is_vsido:
-                    return record_vsido(now, stamps, valid)
+                    return record_vsido(stamps, valid)
                 if (is_quest or is_glove) and teleop_config is None:
                     if now < next_probe:
                         return .05
@@ -405,7 +429,7 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
                 count = "" if last_result and not episodes.task else f"　採用 {episodes.accepted} 件"
                 if camera_paused:
                     mode += "　腕保持・カメラ同期待ち"
-                set_status(f"{mode}{count}")
+                set_status(episodes.status(f"{mode}{count}"))
             except Exception as exc:
                 if isinstance(exc, RuntimeError) and str(exc).endswith(
                     ("読出し周期が欠落しました", "IDまたは項目が欠落しました")
@@ -450,7 +474,8 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
         def control_loop():
             nonlocal held, connected
             if not simulated:
-                run_ticks()
+                with follower:
+                    run_ticks()
                 return
             try:
                 # 描画コンテキストの生成・利用・破棄は同じスレッドで行う。
@@ -505,8 +530,9 @@ def run(config, destination, hardware, cameras, read_profile=None, *, position_f
             reader, udp_receiver = read, receiver
             now = time.monotonic()
             if is_vsido:
-                follower_online = udp_receiver is not None and now - udp_receiver.last_received <= .15
-                input_online = udp_receiver is not None and now - udp_receiver.last_leader_received <= .15
+                latest = udp_receiver.latest if udp_receiver is not None else None
+                follower_online = latest is not None and now - latest.monotonic_ns / 1e9 <= MAX_INPUT_GAP_S
+                input_online = udp_receiver is not None and now - udp_receiver.leader_stamp / 1e9 <= MAX_INPUT_GAP_S
             else:
                 follower_online = connected and read_gap_since is None
                 input_online = reader is not None

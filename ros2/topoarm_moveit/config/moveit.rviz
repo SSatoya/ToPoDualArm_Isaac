@@ -15,6 +15,8 @@ Visualization Manager:
       Enabled: true
       Robot Description: robot_description
       Planning Scene Topic: /monitored_planning_scene
+      Velocity_Scaling_Factor: 1.0
+      Acceleration_Scaling_Factor: 1.0
       Planning Request:
         Planning Group: both_arms
   Global Options:
