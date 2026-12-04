@@ -9,6 +9,7 @@ import time
 import sys
 
 import cv2
+import numpy as np
 
 
 RECONNECT_INTERVAL = .5
@@ -106,8 +107,12 @@ def mac_camera_index(unique_id, *, fps=None):
         send(pool, b'drain', None)
 
 
+class JpegUnavailable(RuntimeError):
+    pass
+
+
 class CameraStreams:
-    def __init__(self, devices, *, width=640, height=480, fps=30, reject_dark_frames=False):
+    def __init__(self, devices, *, width=640, height=480, fps=30, reject_dark_frames=False, native_jpeg=False):
         if not devices or len({device_key(value) for value in devices.values()}) != len(devices):
             raise ValueError('カメラごとに異なるデバイスを指定してください')
         self.threads, self.frames, self.errors = [], {}, {}
@@ -117,6 +122,7 @@ class CameraStreams:
         self.size = (height, width, 3)
         self.fps = fps
         self.reject_dark_frames = reject_dark_frames
+        self.native_jpeg = native_jpeg and sys.platform == "linux"
         self.devices = dict(devices)
         self.reopen = {name: threading.Event() for name in devices}
         self.reopen_requested = dict.fromkeys(devices, 0.)
@@ -132,12 +138,13 @@ class CameraStreams:
             self.close()
             raise
 
-    def _open(self, side, device):
+    def _open(self, side, device, native_jpeg):
         with self.lock:
             self.diagnostic[side]['opens'] += 1
             self.diagnostic[side]['state'] = 'opening'
             self.diagnostic[side]['last_open_at'] = time.monotonic()
-        backend = cv2.CAP_AVFOUNDATION if sys.platform == 'darwin' else cv2.CAP_ANY
+        backend = (cv2.CAP_V4L2 if native_jpeg else
+                   cv2.CAP_AVFOUNDATION if sys.platform == 'darwin' else cv2.CAP_ANY)
         by_id = backend == cv2.CAP_AVFOUNDATION and isinstance(device, str)
         index = mac_camera_index(device) if by_id else device
         cap = cv2.VideoCapture(index, backend)
@@ -145,14 +152,22 @@ class CameraStreams:
             if not cap.isOpened():
                 raise RuntimeError(f'{side}カメラを開けません: {device}')
             height, width, _ = self.size
+            if native_jpeg:
+                height, width = 240, 320
+            mjpg = cv2.VideoWriter_fourcc(*'MJPG')
             applied = {}
             for key, prop, value in (
-                    ('mjpg', cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG')),
+                    ('mjpg', cv2.CAP_PROP_FOURCC, mjpg),
                     ('width', cv2.CAP_PROP_FRAME_WIDTH, width),
                     ('height', cv2.CAP_PROP_FRAME_HEIGHT, height),
                     ('fps', cv2.CAP_PROP_FPS, self.fps),
                     ('buffer', cv2.CAP_PROP_BUFFERSIZE, 1)):
                 applied[key] = bool(cap.set(prop, value))
+            if native_jpeg and (cap.get(cv2.CAP_PROP_FOURCC) != mjpg
+                                or cap.get(cv2.CAP_PROP_FRAME_WIDTH) != width
+                                or cap.get(cv2.CAP_PROP_FRAME_HEIGHT) != height
+                                or not cap.set(cv2.CAP_PROP_CONVERT_RGB, 0)):
+                raise JpegUnavailable(f'{side}: 320×240のMJPEG直接取得に非対応')
             before_fps = cap.get(cv2.CAP_PROP_FPS) if hasattr(cap, 'get') else None
             if by_id and mac_camera_index(device, fps=self.fps) != index:
                 raise RuntimeError(f'{side}カメラを開く途中で機器一覧が変わりました')
@@ -160,6 +175,7 @@ class CameraStreams:
                 self.diagnostic[side]['settings_accepted'] = applied
                 self.diagnostic[side]['fps_after_backend_set'] = before_fps
                 self.diagnostic[side]['native_fps_fixed'] = by_id
+                self.diagnostic[side]['native_jpeg'] = native_jpeg
                 if hasattr(cap, 'get'):
                     self.diagnostic[side]['reported_fps'] = cap.get(cv2.CAP_PROP_FPS)
                     self.diagnostic[side]['reported_size'] = [cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)]
@@ -170,6 +186,7 @@ class CameraStreams:
 
     def _capture(self, side, device, cap):
         sequence = 0
+        native_jpeg = self.native_jpeg
         period = 1 / self.fps if sys.platform == 'darwin' and isinstance(device, str) else 0.
         while not self.stop.is_set():
             try:
@@ -177,7 +194,8 @@ class CameraStreams:
                     with self.open_lock:
                         if self.stop.is_set():
                             return
-                        cap = self._open(side, device)
+                        cap = self._open(side, device, native_jpeg)
+                shape = (240, 320, 3) if native_jpeg else self.size
                 with self.lock:
                     self.diagnostic[side]['state'] = 'warmup'
                 warmup = WARMUP_FRAMES
@@ -189,12 +207,21 @@ class CameraStreams:
                     if self.reopen[side].is_set():
                         self.reopen[side].clear()
                         raise RuntimeError(f'{side}カメラの更新停止により再接続')
+                    jpeg = None
+                    if native_jpeg and ok and bgr is not None:
+                        payload = bgr.tobytes()
+                        end = payload.rfind(b'\xff\xd9')
+                        if not payload.startswith(b'\xff\xd8') or end < 2:
+                            raise JpegUnavailable(f'{side}: JPEGペイロードを取得できません')
+                        jpeg = payload[:end + 2]
+                        bgr = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8),
+                                          cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
                     with self.lock:
                         if ok and bgr is not None:
                             self.diagnostic[side]['last_raw_at'] = timestamp
                             self.diagnostic[side]['raw_frames'] += 1
                             self.diagnostic[side]['shape'] = list(bgr.shape)
-                    if not ok or bgr is None or bgr.shape != self.size:
+                    if not ok or bgr is None or bgr.shape != shape:
                         raise RuntimeError(f'{side}カメラの欠測または解像度不一致: '
                                            f'ok={ok}, shape={None if bgr is None else bgr.shape}')
                     if warmup:
@@ -229,12 +256,14 @@ class CameraStreams:
                     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                     sequence += 1
                     with self.lock:
-                        self.frames[side] = (rgb, timestamp)
+                        self.frames[side] = (rgb, timestamp, jpeg)
                         self.preview_frames[side].append((rgb, timestamp, brightness))
                         self.errors.pop(side, None)
                         self.diagnostic[side].update(state='streaming', last_publish_at=timestamp, published=sequence)
                 return
             except Exception as error:
+                if isinstance(error, JpegUnavailable):
+                    native_jpeg = False
                 with self.lock:
                     self.errors[side] = str(error)
                     self.frames.pop(side, None)
@@ -280,18 +309,19 @@ class CameraStreams:
                     self.reopen_requested[name] = now
                     self.reopen[name].set()
 
-    def latest_per_camera(self, *, max_age=.15, max_skew=.06):
+    def latest_per_camera(self, *, max_age=.15, max_skew=.06, compressed=False):
         """受信済みの最新画像と元の受信時刻、カメラごとの同期判定を返す。"""
         with self.lock:
             frames = self.frames.copy()
             errors = set(self.errors)
-        stamps = {name: stamp for name, (_, stamp) in frames.items()}
+        stamps = {name: stamp for name, (_, stamp, _) in frames.items()}
         now = time.monotonic()
         newest = max(stamps.values(), default=now)
         valid = {name: name in stamps and name not in errors and
                  now - stamps[name] <= max_age and newest - stamps[name] <= max_skew
                  for name in self.devices}
-        return {name: image for name, (image, _) in frames.items()}, stamps, valid
+        return {name: jpeg if compressed and jpeg is not None else image
+                for name, (image, _, jpeg) in frames.items()}, stamps, valid
 
     def preview(self):
         cutoff = time.monotonic() - PREVIEW_MAX_AGE_S

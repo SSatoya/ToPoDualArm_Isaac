@@ -15,8 +15,32 @@ x-hardware: &ros2-hardware
     - ../config:/workspace/config:ro
 
 services:
+  ros2:
+    <<: *ros2-hardware
+    command: ["sleep", "infinity"]
+    devices:
+      # U2D2を使う場合だけ固定名をホストとコンテナで共用する。
+      - ${U2D2_DEVICE:-/dev/null}:${U2D2_DEVICE:-/dev/null}:rw
+    environment:
+      TOPOARM_BACKEND: ${TOPOARM_BACKEND:-vsido}
+      TOPOARM_CONFIG: ${TOPOARM_CONFIG:-/workspace/config/hardware/follower.yaml}
+      TOPOARM_TORQUE: ${TORQUE:-true}
+      TOPOARM_USE_FAKE_HARDWARE: ${TOPOARM_USE_FAKE_HARDWARE:-false}
+      TOPOARM_MOVEIT_START_HARDWARE: "false"
+      TOPOARM_START_RVIZ: ${START_RVIZ:-true}
+      DISPLAY: ${DISPLAY:-}
+      XAUTHORITY: /tmp/topoarm.Xauthority
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      LP_NUM_THREADS: "2"
+    volumes:
+      - ../config:/workspace/config:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XAUTHORITY:-/dev/null}:/tmp/topoarm.Xauthority:ro
+
   vsido:
     <<: *ros2-hardware
+    profiles: [vsido]
     command:
       - ros2
       - launch

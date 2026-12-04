@@ -172,6 +172,17 @@ PYBIND11_MODULE(_native, m) {
         .def_readwrite("options", &VsidoConfig::options);
     m.def("load_vsido_config", &load_vsido_config, py::arg("path"),
           py::arg("peer_address") = "", py::arg("bind_address") = "");
+    py::class_<VsidoSocket>(m, "VsidoSocket")
+        .def(py::init<const std::string &, const std::string &, int, int>(),
+             py::arg("bind_address"), py::arg("peer_address"), py::arg("receive_port"), py::arg("command_port"))
+        .def("open", &VsidoSocket::open, py::arg("startup_zero_count") = 0)
+        .def("close", &VsidoSocket::close)
+        .def("receive", [](VsidoSocket &socket) -> py::object {
+            const auto datagram = socket.receive();
+            if (!datagram)
+                return py::none();
+            return py::make_tuple(py::bytes(datagram->payload), datagram->age_s);
+        });
     py::class_<VsidoSession>(m, "VsidoDriver")
         .def(py::init<VsidoConfig>())
         .def("connect", [](VsidoSession &session) {
@@ -207,12 +218,12 @@ PYBIND11_MODULE(_native, m) {
                 applied.push_back(joint.command.position);
             return applied;
         });
-    m.def("decode_vsido_status", [](const py::bytes &payload) {
+    m.def("decode_vsido_status", [](const py::bytes &payload, const std::vector<int> &status_ids) {
         py::dict result;
-        for (const auto &axis : decode_vsido_status(static_cast<std::string>(payload)))
+        for (const auto &axis : decode_vsido_status(static_cast<std::string>(payload), status_ids))
             result[py::int_(axis.id)] = py::make_tuple(axis.position, axis.goal, axis.velocity, axis.current);
         return result;
-    }, py::arg("payload"));
+    }, py::arg("payload"), py::arg("status_ids") = std::vector<int>{});
     py::class_<OfflineLimiter>(m, "OfflineLimiter")
         .def(py::init<const HardwareConfig &>())
         .def("prepare", &OfflineLimiter::prepare)

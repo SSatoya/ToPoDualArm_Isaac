@@ -82,6 +82,10 @@ uv run demo record config/quest.yaml
 
 バイラテラル操作中の関節状態をUDPで収録します。 [V-Sido接続方法・通信仕様](../v-sido.md)
 
+リーダーのグリッパーを閉じた状態から「少し開く → 閉じる」を2秒以内に2回行います。右で開始・保存、左で棄却します。開始・保存操作は収録から除きます。
+
+Linuxでは320×240のMJPEGに対応するカメラのJPEGをそのまま保存します。
+
 ```sh
 uv run demo record config/vsido.yaml
 ```
@@ -118,7 +122,15 @@ uv run demo train data/収録先
 
 ![ACT推論GUIで箱を右から左、左から右へ運ぶ実機デモ](../media/act-inference.gif)
 
-`infer.models` に登録したACTモデルをGUIで選び、「推論開始」を押します。「停止」で姿勢を保持します。`infer.models` を省略すると `train.output` の学習済み重みを読み込みます。任意の単一モデルを使う場合は `infer.checkpoint` を指定します。
+`infer.models` に登録したACTモデルをGUIで選び、「推論開始」を押します。「停止」で姿勢を保持します。推論中にモデルを切り替えると、そのモデルの初期姿勢へ移動してから推論を再開します。`infer.models` を省略すると `train.output` の学習済み重みを読み込みます。任意の単一モデルを使う場合は `infer.checkpoint` を指定します。
+
+手先が止まるなどの原因を調べる場合は、`infer.log_root` に保存先を指定します。「推論開始」から「停止」までを1回の実行として、時刻名のフォルダに保存します。
+
+| ファイル | 内容 |
+|---|---|
+| `ticks.csv` | 指令周期ごとの実測角（`state`）、モデルの目標（`target`）、SDKが受理した指令（`applied`）、電流（`current`）、使用中チャンクの観測時刻 |
+| `predictions.csv` | 予測ごとの観測時刻、推論時間、モデル番号、採用の有無、画像の遅れ |
+| `predictions/` | モデルに渡した画像（JPEG）と状態、出力チャンクの全行（`.npz`） |
 
 ### U2D2接続の場合
 
@@ -161,7 +173,9 @@ with Device("path/to/follower.yaml", role="follower", hardware_verified=True) as
     applied = arm.command(q)
 ```
 
-既定の通信設定は2 Mbps、Return Delay Timeはレジスタ値 `10`（20 µs）です。`startup_configuration: apply` では、全IDと型番を確認し、トルクOFFでEEPROMの差分を適用します。駆動開始時にはフォロワーの現在位置を目標にします。
+V-Sidoも同じ `Device` を使い、`backend="vsido"` を指定します。バイラテラル収録では `mode="bilateral"` で開き、`read()` で実測時刻・フォロワーの実測角と目標角・リーダー角を読み取ります。デモは関節I/OをLeRobotの保存・モデル推論から分離しています。
+
+U2D2の既定は2 Mbps、Return Delay Timeはレジスタ値 `10`（20 µs）です。`startup_configuration: apply` では、全IDと型番を確認し、トルクOFFでEEPROMの差分を適用します。駆動開始時にはフォロワーの現在位置を目標にします。
 
 `connection.latency_timer` の単位はミリ秒です。MacではSDKが `IOSSDATALAT` で受信遅延を設定します。既定の `teleop` は位置・速度・電流・トルク状態を毎周期読み、詳細診断は起動時と異常時に行います。詳細値を毎周期読むには `read_profile="bam"` を指定します。
 

@@ -7,7 +7,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import EnvironmentVariable, LaunchConfiguration
 from launch_ros.actions import Node
 import xacro
 import yaml
@@ -34,24 +34,29 @@ def start(context, description, config, defaults):
         semantic.remove(semantic.find("group[@name='neck']"))
     controllers = read_yaml(config / "moveit_controllers.yaml")
     controllers["joint_trajectory_controller"]["joints"] = joints
-    limits = read_yaml(config / "joint_limits.yaml")["joint_limits"]
+    planning_limits = read_yaml(config / "joint_limits.yaml")
+    limits = planning_limits["joint_limits"]
+    planning_limits["joint_limits"] = {name: limits[name] for name in joints}
     ompl_defaults = Path(get_package_share_directory("moveit_configs_utils")) / "default_configs/ompl_planning.yaml"
     ompl = {**read_yaml(ompl_defaults), **read_yaml(config / "ompl_planning.yaml")}
     robot = {
         "robot_description": model,
         "robot_description_semantic": ET.tostring(semantic, encoding="unicode"),
         "robot_description_kinematics": read_yaml(config / "kinematics.yaml"),
-        "robot_description_planning": {"joint_limits": {name: limits[name] for name in joints}},
+        "robot_description_planning": planning_limits,
         "planning_pipelines": ["ompl"],
         "default_planning_pipeline": "ompl",
         "ompl": ompl,
     }
     bringup = Path(get_package_share_directory("topoarm_bringup"))
     actions = [
-        GroupAction(actions=[IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(str(bringup / "launch/hardware.launch.py")),
-            launch_arguments={**hardware_args, "start_rviz": "false"}.items(),
-        )]),
+        GroupAction(
+            condition=IfCondition(LaunchConfiguration("start_hardware")),
+            actions=[IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(str(bringup / "launch/hardware.launch.py")),
+                launch_arguments={**hardware_args, "start_rviz": "false"}.items(),
+            )],
+        ),
         Node(
             package="moveit_ros_move_group",
             executable="move_group",
@@ -92,16 +97,20 @@ def generate_launch_description():
     description = Path(get_package_share_directory("topoarm_description"))
     config = Path(get_package_share_directory("topoarm_moveit")) / "config"
     defaults = {
-        "use_fake_hardware": "true",
-        "config_file": str(description / "config/hardware/follower.yaml"),
-        "backend": "u2d2",
-        "torque": "false",
+        "use_fake_hardware": EnvironmentVariable("TOPOARM_USE_FAKE_HARDWARE", default_value="true"),
+        "config_file": EnvironmentVariable(
+            "TOPOARM_CONFIG", default_value=str(description / "config/hardware/follower.yaml")
+        ),
+        "backend": EnvironmentVariable("TOPOARM_BACKEND", default_value="u2d2"),
+        "torque": EnvironmentVariable("TOPOARM_TORQUE", default_value="false"),
         "hardware_verified": "true",
         "vsido_peer_address": "",
         "vsido_bind_address": "",
     }
     return LaunchDescription([
         *[DeclareLaunchArgument(name, default_value=value) for name, value in defaults.items()],
-        DeclareLaunchArgument("start_rviz", default_value="true"),
+        DeclareLaunchArgument("start_hardware",
+                              default_value=EnvironmentVariable("TOPOARM_MOVEIT_START_HARDWARE", default_value="true")),
+        DeclareLaunchArgument("start_rviz", default_value=EnvironmentVariable("TOPOARM_START_RVIZ", default_value="true")),
         OpaqueFunction(function=start, args=[description, config, defaults]),
     ])

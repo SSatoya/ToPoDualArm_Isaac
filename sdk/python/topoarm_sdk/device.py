@@ -3,10 +3,27 @@ import time
 from pathlib import Path
 import yaml
 from ._native import Driver, VsidoDriver, load_config, load_vsido_config
-from ._session import PositionSession
+from ._session import PositionSession, State
 
 
-class Device(PositionSession):
+def Device(path, *, backend="u2d2", mode="normal", **options):
+    """YAMLから解決した機体設定で実機のセッションを作る。"""
+    if isinstance(path, dict):
+        config = {**path, **options}
+        return Device(config.pop("path"), backend=config.pop("backend", backend),
+                      mode=config.pop("mode", mode), **config)
+    if backend == "u2d2" and mode == "normal":
+        return _U2D2Device(path, **options)
+    if backend == "vsido" and mode == "normal":
+        return VsidoDevice(path, **options)
+    if backend == "vsido" and mode == "bilateral":
+        from ._vsido import BilateralDevice
+
+        return BilateralDevice(path, **options)
+    raise ValueError(f"未対応の実機接続: {backend}/{mode}")
+
+
+class _U2D2Device(PositionSession):
     def __init__(self, path, *, role=None, read_profile=None, port=None, hardware_verified=None):
         path = Path(path).resolve()
         profile = yaml.safe_load(path.read_text())
@@ -62,7 +79,7 @@ class Device(PositionSession):
         if any(j.valid != 1 or (self.read_only and j.torque_enabled != 0) for j in states):
             raise RuntimeError("関節状態が無効、またはリーダーのTorqueがONです")
         self.last_states = states
-        return {j.name: j.position for j in states}, stamp
+        return State({j.name: j.position for j in states}, stamp, True)
 
     def _enable(self):
         self.device.enable()
@@ -105,7 +122,7 @@ class VsidoDevice(PositionSession):
         states = self.device.read()
         # UDPパケットがOSに到着してからの経過時間を使う。
         stamp = time.monotonic_ns() - round(max(j.age for j in states) * 1e9)
-        return {j.name: j.position for j in states}, stamp
+        return State({j.name: j.position for j in states}, stamp, True)
 
     def _enable(self):
         self.device.enable()

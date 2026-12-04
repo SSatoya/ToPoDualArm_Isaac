@@ -244,12 +244,18 @@ VsidoConfig load_vsido_config(const std::string &path, const std::string &peer_a
         // 旧形式ではUDP設定がconnectionに、送信順がルートにある。
         const auto c = network ? network : root["connection"];
         keys(c, {"bind_address", "peer_address", "receive_port", "command_port", "timeout_s",
-                 "command_order"}, "V-Sido接続");
+                 "command_order", "startup_zero", "status_ids"}, "V-Sido接続");
         read(c, "peer_address", config.peer_address);
         read(c, "bind_address", config.bind_address);
         read(c, "receive_port", config.receive_port);
         read(c, "command_port", config.command_port);
         read(c, "timeout_s", config.timeout_s);
+        read(c, "startup_zero", config.startup_zero);
+        read(c, "status_ids", config.status_ids);
+        const std::set<int> status_ids(config.status_ids.begin(), config.status_ids.end());
+        if (status_ids.size() != config.status_ids.size() ||
+            (!status_ids.empty() && (*status_ids.begin() < 1 || *status_ids.rbegin() > 253)))
+            throw std::invalid_argument("V-Sidoのstatus_idsに無効または重複したIDがあります");
         if (!peer_address.empty())
             config.peer_address = peer_address;
         if (!bind_address.empty())

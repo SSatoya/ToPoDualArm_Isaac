@@ -11,23 +11,23 @@
 
 ### Dockerで起動する場合
 
-Ubuntuで、接続方式に合うコマンドをリポジトリ直下で実行します。
+Ubuntuのデスクトップから実行します。V-Sidoが既定です。U2D2を使う場合は `ros2/.env` に次の2行を設定します。
+
+```dotenv
+TOPOARM_BACKEND=u2d2
+U2D2_DEVICE=/dev/u2d2-follower
+```
+
+個別の機体YAMLは `TOPOARM_CONFIG` で指定できます。RVizを別のターミナルから表示する場合は `DISPLAY` と `XAUTHORITY` も設定します。
 
 ```sh
 git clone https://github.com/fuzzrobo/ToPoDualArm.git
-cd ToPoDualArm
+cd ToPoDualArm/ros2
+docker compose up -d
+docker compose exec ros2 bash
 ```
 
-```sh
-# V-Sido
-docker compose -f ros2/docker-compose.yaml up --build
-# U2D2
-docker compose -f ros2/docker-compose.yaml up --build u2d2
-```
-
-既定はJazzyです。Humbleを使う場合はコマンドの先頭に `ROS_DISTRO=humble` を付けます。位置指令を送る場合は、機体YAMLを実機に合わせて `TORQUE=true` を付けて起動します。個別の機体YAMLは `TOPOARM_CONFIG` で指定できます（コンテナ内では `/workspace/config/` 配下）。
-
-U2D2はホストとコンテナの両方で `/dev/u2d2-follower` を使います。パンチルト付きは機体YAMLに `modules: [pan_tilt]` を指定します。
+`exec` で入ったら下の実機起動コマンドを実行します。既定はJazzyです。Humbleは `ROS_DISTRO=humble docker compose up -d`、更新後は `docker compose up -d --build` で起動します。コンテナの機体YAMLは `/workspace/config/hardware/follower.yaml` です。
 
 ### `ros2_ws/src` にクローンして起動する場合
 
@@ -49,25 +49,25 @@ source install/setup.bash
 
 ## 実機起動
 
+Dockerでは次の2コマンドを順に実行します。パンチルトを使う場合は機体YAMLに `modules: [pan_tilt]` を指定します。
+
 ### Bringup
 
 `/joint_states` で状態を受信し、`/joint_trajectory_controller/follow_joint_trajectory` で軌道を指定できます。
 
 ```sh
-ros2 launch topoarm_bringup hardware.launch.py backend:=vsido \
-  config_file:=/path/to/follower.yaml torque:=true
+ros2 launch topoarm_bringup hardware.launch.py
 ```
-
-BringupとMoveItの接続方式は `backend:=vsido` または `backend:=u2d2` で切り替えます。
 
 ### MoveIt
 
-MoveItはBringupも起動します。MoveItを使う場合は、以下のコマンドだけを実行します。
+Bringupを起動したまま、別のターミナルから同じコンテナに `docker compose exec ros2 bash` で入り、次を実行します。
 
 ```sh
-ros2 launch topoarm_moveit moveit.launch.py use_fake_hardware:=false backend:=vsido \
-  config_file:=/path/to/follower.yaml torque:=true
+ros2 launch topoarm_moveit moveit.launch.py
 ```
+
+Dockerを使わず直接起動する場合は、機体YAMLと接続方式を `config_file`・`backend` で指定します。実機を動かす場合は `use_fake_hardware:=false torque:=true`、Bringupを別に起動済みの場合はMoveIt側に `start_hardware:=false` を付けます。
 
 RVizの **MotionPlanning** で関節グループと目標を選び、**Plan & Execute** を押します。
 
