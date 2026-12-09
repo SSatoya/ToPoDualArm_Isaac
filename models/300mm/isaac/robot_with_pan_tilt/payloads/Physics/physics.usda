@@ -1,0 +1,903 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "topoarm"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "topoarm"
+{
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "L_gripper_mimic" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 20
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </topoarm/Physics/L_gripper_joint>
+            float newton:velocityLimit = 57.29578
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base/L_finger_right>
+            point3f physics:localPos0 = (-1.7347235e-18, -0.015, -0.01815)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, 0, -0.999895, -0.01449261)
+            quatf physics:localRot1 = (0, 0, -1, 0)
+            float physics:lowerLimit = -5
+            float physics:upperLimit = 70
+            custom float urdf:limit:effort = 20
+        }
+
+        def PhysicsRevoluteJoint "R_gripper_mimic" (
+            prepend apiSchemas = ["NewtonJointAPI", "NewtonMimicAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 20
+            float newton:mimicCoef1 = -1
+            rel newton:mimicJoint = </topoarm/Physics/R_gripper_joint>
+            float newton:velocityLimit = 57.29578
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base/R_finger_right>
+            point3f physics:localPos0 = (0, -0.015, -0.01825)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -74
+            float physics:upperLimit = 6
+            custom float urdf:limit:effort = 20
+        }
+
+        def PhysicsRevoluteJoint "L_joint1" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -110
+            float physics:upperLimit = 60
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_joint2" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2>
+            point3f physics:localPos0 = (0, 0.06725, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_joint3" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3>
+            point3f physics:localPos0 = (0.0155, 1.110223e-16, -0.0825)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -85
+            float physics:upperLimit = 85
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_joint4" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4>
+            point3f physics:localPos0 = (-0.00135, 0, -0.068)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 50
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_joint5" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5>
+            point3f physics:localPos0 = (-3.469447e-18, 5.551115e-17, -0.064)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -85
+            float physics:upperLimit = 85
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_joint6" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6>
+            point3f physics:localPos0 = (-3.469447e-18, 5.551115e-17, -0.0645)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_joint7" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7>
+            point3f physics:localPos0 = (-0.00019561639, 0.0013357523, -0.06325)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "L_gripper_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 20
+            float newton:velocityLimit = 57.29578
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base/L_finger_left>
+            point3f physics:localPos0 = (-1.7347235e-18, 0.015, -0.01815)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, 0, -0.999895, 0.01449261)
+            quatf physics:localRot1 = (0, 0, -1, 0)
+            float physics:lowerLimit = -70
+            float physics:upperLimit = 5
+            custom float urdf:limit:effort = 20
+        }
+
+        def PhysicsRevoluteJoint "R_joint1" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -60
+            float physics:upperLimit = 110
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_joint2" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2>
+            point3f physics:localPos0 = (0, -0.06725, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (-0.70710677, 0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_joint3" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3>
+            point3f physics:localPos0 = (0.0155, -5.551115e-17, -0.0825)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -85
+            float physics:upperLimit = 85
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_joint4" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4>
+            point3f physics:localPos0 = (0, -5.551115e-17, -0.068)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -50
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_joint5" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5>
+            point3f physics:localPos0 = (0, -5.551115e-17, -0.064)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -85
+            float physics:upperLimit = 85
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_joint6" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6>
+            point3f physics:localPos0 = (0, -5.551115e-17, -0.0645)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_joint7" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 6
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7>
+            point3f physics:localPos0 = (0, 0, -0.06325)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -100
+            float physics:upperLimit = 100
+            custom float urdf:limit:effort = 6
+        }
+
+        def PhysicsRevoluteJoint "R_gripper_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 20
+            float newton:velocityLimit = 57.29578
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base/R_finger_left>
+            point3f physics:localPos0 = (0, 0.015, -0.01825)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -6
+            float physics:upperLimit = 74
+            custom float urdf:limit:effort = 20
+        }
+
+        def PhysicsRevoluteJoint "neck_pan_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 3
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link>
+            point3f physics:localPos0 = (0, 0, 0.2205)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 3
+        }
+
+        def PhysicsRevoluteJoint "neck_tilt_joint" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 3
+            float newton:velocityLimit = 171.88734
+            uniform token physics:axis = "Y"
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link>
+            point3f physics:localPos0 = (0.024, 0, 0.0195)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, -1, 0, 0)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -80
+            float physics:upperLimit = 105
+            custom float urdf:limit:effort = 3
+        }
+
+        def PhysicsFixedJoint "base_footprint_to_base"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link>
+            point3f physics:localPos0 = (0, 0, 0.02)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "L_shoulder_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_cover_link>
+            point3f physics:localPos0 = (0, 0.025, 0.15)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "R_shoulder_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_cover_link>
+            point3f physics:localPos0 = (0, -0.025, 0.15)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "L_XM540_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_XM540_cover_link>
+            point3f physics:localPos0 = (0, 0.06725, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "L_link4_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4_cover_link>
+            point3f physics:localPos0 = (-0.00135, 0, -0.068)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "L_link6_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6_cover_link>
+            point3f physics:localPos0 = (-3.469447e-18, 5.551115e-17, -0.0645)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "L_joint7_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_joint7_cover_link>
+            point3f physics:localPos0 = (-0.00019561639, 0.0013357523, -0.06325)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 1.6653345e-16, 1.6653345e-16, -0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "L_gripper_base_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base>
+            point3f physics:localPos0 = (-1.7347235e-18, 1.110223e-16, -0.028)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "R_XM540_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_XM540_cover_link>
+            point3f physics:localPos0 = (0, -0.06725, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "R_link4_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4_cover_link>
+            point3f physics:localPos0 = (0, -5.551115e-17, -0.068)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "R_link6_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6_cover_link>
+            point3f physics:localPos0 = (0, -5.551115e-17, -0.0645)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "R_joint7_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_joint7_cover_link>
+            point3f physics:localPos0 = (0, 0, -0.06325)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 5.551115e-17, 5.551115e-17, -0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "R_gripper_base_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base>
+            point3f physics:localPos0 = (0, -1.110223e-16, -0.028)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "main_column_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/main_column_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "lower_frame_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/lower_frame_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "neck_pan_servo_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_servo_link>
+            point3f physics:localPos0 = (0, 0, 0.2205)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "neck_tilt_cover_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_cover_link>
+            point3f physics:localPos0 = (0.024, 0, 0.0195)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "camera_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link/camera_link>
+            point3f physics:localPos0 = (0.05775, 0.0175, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsFixedJoint "realsense_mount_fixed"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link>
+            custom rel physics:body1
+            append rel physics:body1 = </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link/realsense_mount_link>
+            point3f physics:localPos0 = (0.0295, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+            )
+            {
+                bool newton:selfCollisionEnabled = 0
+
+                over "torso_link"
+                {
+                    over "L_shoulder_cover_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                    )
+                    {
+                    }
+
+                    over "R_shoulder_cover_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                    )
+                    {
+                    }
+
+                    over "L_shoulder_mount"
+                    {
+                        over "L_link1" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                        )
+                        {
+                            over "L_XM540_cover_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                            )
+                            {
+                            }
+
+                            over "L_link2" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                            )
+                            {
+                                over "L_link3" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                )
+                                {
+                                    over "L_link4_cover_link" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "L_link4" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                    )
+                                    {
+                                        over "L_link5" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                        )
+                                        {
+                                            over "L_link6_cover_link" (
+                                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                            )
+                                            {
+                                            }
+
+                                            over "L_link6" (
+                                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                            )
+                                            {
+                                                over "L_link7" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                )
+                                                {
+                                                    over "L_gripper_base" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                    )
+                                                    {
+                                                        over "L_finger_left" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                        )
+                                                        {
+                                                            over "L_finger_left_pad" (
+                                                                prepend apiSchemas = ["NewtonCollisionAPI"]
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "L_finger_right" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                        )
+                                                        {
+                                                            over "L_finger_right_pad" (
+                                                                prepend apiSchemas = ["NewtonCollisionAPI"]
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                over "L_joint7_cover_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                )
+                                                {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "R_shoulder_mount"
+                    {
+                        over "R_link1" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                        )
+                        {
+                            over "R_XM540_cover_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                            )
+                            {
+                            }
+
+                            over "R_link2" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                            )
+                            {
+                                over "R_link3" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                )
+                                {
+                                    over "R_link4_cover_link" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "R_link4" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                    )
+                                    {
+                                        over "R_link5" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                        )
+                                        {
+                                            over "R_link6_cover_link" (
+                                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                            )
+                                            {
+                                            }
+
+                                            over "R_link6" (
+                                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                            )
+                                            {
+                                                over "R_link7" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                )
+                                                {
+                                                    over "R_gripper_base" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                    )
+                                                    {
+                                                        over "R_finger_left" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                        )
+                                                        {
+                                                            over "R_finger_left_pad" (
+                                                                prepend apiSchemas = ["NewtonCollisionAPI"]
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "R_finger_right" (
+                                                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                        )
+                                                        {
+                                                            over "R_finger_right_pad" (
+                                                                prepend apiSchemas = ["NewtonCollisionAPI"]
+                                                            )
+                                                            {
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                over "R_joint7_cover_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                                                )
+                                                {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "neck_pan_servo_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                    )
+                    {
+                    }
+
+                    over "neck_pan_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                    )
+                    {
+                        over "neck_tilt_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                        )
+                        {
+                            over "camera_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                            )
+                            {
+                            }
+
+                            over "realsense_mount_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                            )
+                            {
+                            }
+                        }
+
+                        over "neck_tilt_cover_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                        )
+                        {
+                        }
+                    }
+                }
+
+                over "main_column_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                )
+                {
+                }
+
+                over "lower_frame_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+}
+

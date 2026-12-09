@@ -1,0 +1,586 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "topoarm"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "topoarm" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </topoarm/Physics/base_footprint_to_base>,
+        </topoarm/Physics/main_column_fixed>,
+        </topoarm/Physics/lower_frame_fixed>,
+        </topoarm/Physics/L_shoulder_cover_fixed>,
+        </topoarm/Physics/R_shoulder_cover_fixed>,
+        </topoarm/Physics/L_joint1>,
+        </topoarm/Physics/L_XM540_cover_fixed>,
+        </topoarm/Physics/L_joint2>,
+        </topoarm/Physics/L_joint3>,
+        </topoarm/Physics/L_link4_cover_fixed>,
+        </topoarm/Physics/L_joint4>,
+        </topoarm/Physics/L_joint5>,
+        </topoarm/Physics/L_link6_cover_fixed>,
+        </topoarm/Physics/L_joint6>,
+        </topoarm/Physics/L_joint7>,
+        </topoarm/Physics/L_joint7_cover_fixed>,
+        </topoarm/Physics/L_gripper_base_fixed>,
+        </topoarm/Physics/L_gripper_joint>,
+        </topoarm/Physics/L_gripper_mimic>,
+        </topoarm/Physics/R_joint1>,
+        </topoarm/Physics/R_XM540_cover_fixed>,
+        </topoarm/Physics/R_joint2>,
+        </topoarm/Physics/R_joint3>,
+        </topoarm/Physics/R_link4_cover_fixed>,
+        </topoarm/Physics/R_joint4>,
+        </topoarm/Physics/R_joint5>,
+        </topoarm/Physics/R_link6_cover_fixed>,
+        </topoarm/Physics/R_joint6>,
+        </topoarm/Physics/R_joint7>,
+        </topoarm/Physics/R_joint7_cover_fixed>,
+        </topoarm/Physics/R_gripper_base_fixed>,
+        </topoarm/Physics/R_gripper_joint>,
+        </topoarm/Physics/R_gripper_mimic>,
+        </topoarm/Physics/neck_pan_servo_fixed>,
+        </topoarm/Physics/neck_pan_joint>,
+        </topoarm/Physics/neck_tilt_joint>,
+        </topoarm/Physics/neck_tilt_cover_fixed>,
+        </topoarm/Physics/camera_fixed>,
+        </topoarm/Physics/realsense_mount_fixed>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </topoarm/Geometry/base_footprint/base_link>,
+        </topoarm/Geometry/base_footprint/base_link/main_column_link>,
+        </topoarm/Geometry/base_footprint/base_link/lower_frame_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_XM540_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_joint7_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base/L_finger_left>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/L_shoulder_mount/L_link1/L_link2/L_link3/L_link4/L_link5/L_link6/L_link7/L_gripper_base/L_finger_right>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_XM540_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_joint7_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base/R_finger_left>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/R_shoulder_mount/R_link1/R_link2/R_link3/R_link4/R_link5/R_link6/R_link7/R_gripper_base/R_finger_right>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_servo_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_cover_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link/camera_link>,
+        </topoarm/Geometry/base_footprint/base_link/torso_link/neck_pan_link/neck_tilt_link/realsense_mount_link>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "Geometry"
+    {
+        over "base_footprint"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "torso_link"
+                {
+                    over "L_shoulder_cover_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+
+                    over "R_shoulder_cover_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+
+                    over "L_shoulder_mount"
+                    {
+                        over "L_link1" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "L_XM540_cover_link" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                            }
+
+                            over "L_link2" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "L_link3" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "L_link4_cover_link" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "L_link4" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "L_link5" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "L_link6_cover_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                            }
+
+                                            over "L_link6" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "L_link7" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "L_gripper_base" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                        over "L_finger_left" (
+                                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                                        )
+                                                        {
+                                                        }
+
+                                                        over "L_finger_right" (
+                                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                                        )
+                                                        {
+                                                        }
+
+                                                        over "L_tcp" (
+                                                            prepend apiSchemas = ["IsaacSiteAPI"]
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+
+                                                over "L_joint7_cover_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "R_shoulder_mount"
+                    {
+                        over "R_link1" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "R_XM540_cover_link" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                            }
+
+                            over "R_link2" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "R_link3" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "R_link4_cover_link" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "R_link4" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "R_link5" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "R_link6_cover_link" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                            }
+
+                                            over "R_link6" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "R_link7" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "R_gripper_base" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                        over "R_finger_left" (
+                                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                                        )
+                                                        {
+                                                        }
+
+                                                        over "R_finger_right" (
+                                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                                        )
+                                                        {
+                                                        }
+
+                                                        over "R_tcp" (
+                                                            prepend apiSchemas = ["IsaacSiteAPI"]
+                                                        )
+                                                        {
+                                                        }
+                                                    }
+                                                }
+
+                                                over "R_joint7_cover_link" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "neck_pan_servo_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                    }
+
+                    over "neck_pan_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "neck_tilt_link" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "camera_link" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "camera_optical_frame" (
+                                    prepend apiSchemas = ["IsaacSiteAPI"]
+                                )
+                                {
+                                }
+                            }
+
+                            over "realsense_mount_link" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                            }
+                        }
+
+                        over "neck_tilt_cover_link" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                        }
+                    }
+                }
+
+                over "main_column_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+
+                over "lower_frame_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "base_footprint_to_base" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_shoulder_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_shoulder_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_XM540_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_link4_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_link6_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_joint7_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_gripper_base_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_gripper_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "L_gripper_mimic" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_XM540_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_link4_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_link6_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint7" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_joint7_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_gripper_base_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_gripper_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "R_gripper_mimic" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "main_column_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "lower_frame_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "neck_pan_servo_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "neck_pan_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "neck_tilt_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "neck_tilt_cover_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "camera_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "realsense_mount_fixed" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+
