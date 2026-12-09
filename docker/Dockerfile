@@ -55,6 +55,12 @@ use_ros2() {
 }
 EOF
 
+# Isaac Sim 起動スクリプトをどこからでも呼べるようにリンク作成
+RUN ln -sf /isaac-sim/runapp.sh /usr/local/bin/runapp.sh \
+    && ln -sf /isaac-sim/runheadless.sh /usr/local/bin/runheadless.sh \
+    && ln -sf /isaac-sim/runapp.sh /usr/local/bin/isaac-sim \
+    && ln -sf /isaac-sim/runheadless.sh /usr/local/bin/isaac-sim-headless
+
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 

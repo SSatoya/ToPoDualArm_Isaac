@@ -1,6 +1,9 @@
 # Docker env
 docker/.env
 
+# etli file
+*.etli
+
 # Ignore Docker files
 .venv/
 .DS_Store
@@ -17,5 +20,13 @@ data/
 install/
 log/
 dist/
-__pycache__/
-*.egg-info/
+
+.ruff_cache/
+**/__pycache__/
+**/*.egg-info/
+*.py[cod]
+wandb/
+
+**/.vscode/settings.json
+**/.vscode/launch.json
+**/pyrightconfig.json
