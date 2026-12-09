@@ -1,3 +1,7 @@
+# Docker env
+docker/.env
+
+# Ignore Docker files
 .venv/
 .DS_Store
 .vscode/
