@@ -1,0 +1,3715 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "base_link_00" (
+        prepend references = @./geometries.usd@</Geometries/base_link_00>
+    )
+    {
+        over "base_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_00/VisualMaterials/cad_color_00>
+            custom string urdf:name = "base_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_00" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_00>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_00>
+    )
+    {
+        over "base_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_01" (
+        prepend references = @./geometries.usd@</Geometries/base_link_01>
+    )
+    {
+        over "base_link_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_01/VisualMaterials/cad_color_01>
+            custom string urdf:name = "base_link_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_01>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_01_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_01>
+    )
+    {
+        over "base_link_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_02" (
+        prepend references = @./geometries.usd@</Geometries/base_link_02>
+    )
+    {
+        over "base_link_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_02/VisualMaterials/cad_color_02>
+            custom string urdf:name = "base_link_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_02_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_02>
+    )
+    {
+        over "base_link_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_04" (
+        prepend references = @./geometries.usd@</Geometries/base_link_04>
+    )
+    {
+        over "base_link_04" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_04/VisualMaterials/cad_color_04>
+            custom string urdf:name = "base_link_04"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_04" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_04>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_04_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_04>
+    )
+    {
+        over "base_link_04" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_05" (
+        prepend references = @./geometries.usd@</Geometries/base_link_05>
+    )
+    {
+        over "base_link_05" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_05/VisualMaterials/cad_color_06>
+            custom string urdf:name = "base_link_05"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_06" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_06>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_05_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_05>
+    )
+    {
+        over "base_link_05" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_06" (
+        prepend references = @./geometries.usd@</Geometries/base_link_06>
+    )
+    {
+        over "base_link_06" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_06/VisualMaterials/cad_color_07>
+            custom string urdf:name = "base_link_06"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_07" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_07>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_06_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_06>
+    )
+    {
+        over "base_link_06" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_08" (
+        prepend references = @./geometries.usd@</Geometries/base_link_08>
+    )
+    {
+        over "base_link_08" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_08/VisualMaterials/cad_color_11>
+            custom string urdf:name = "base_link_08"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_08_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_08>
+    )
+    {
+        over "base_link_08" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_09" (
+        prepend references = @./geometries.usd@</Geometries/base_link_09>
+    )
+    {
+        over "base_link_09" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_09/VisualMaterials/cad_color_13>
+            custom string urdf:name = "base_link_09"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_13" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_13>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_09_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_09>
+    )
+    {
+        over "base_link_09" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_10" (
+        prepend references = @./geometries.usd@</Geometries/base_link_10>
+    )
+    {
+        over "base_link_10" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_10/VisualMaterials/cad_color_15>
+            custom string urdf:name = "base_link_10"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_10_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_10>
+    )
+    {
+        over "base_link_10" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_11" (
+        prepend references = @./geometries.usd@</Geometries/base_link_11>
+    )
+    {
+        over "base_link_11" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_11/VisualMaterials/cad_color_19>
+            custom string urdf:name = "base_link_11"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_19" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_19>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_11_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_11>
+    )
+    {
+        over "base_link_11" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_12" (
+        prepend references = @./geometries.usd@</Geometries/base_link_12>
+    )
+    {
+        over "base_link_12" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_12/VisualMaterials/cad_color_20>
+            custom string urdf:name = "base_link_12"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_20" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_20>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_12_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_12>
+    )
+    {
+        over "base_link_12" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_13" (
+        prepend references = @./geometries.usd@</Geometries/base_link_13>
+    )
+    {
+        over "base_link_13" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_13/VisualMaterials/cad_color_21>
+            custom string urdf:name = "base_link_13"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_21" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_21>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_13_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_13>
+    )
+    {
+        over "base_link_13" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link_14" (
+        prepend references = @./geometries.usd@</Geometries/base_link_14>
+    )
+    {
+        over "base_link_14" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link_14/VisualMaterials/cad_color_23>
+            custom string urdf:name = "base_link_14"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_14_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link_14>
+    )
+    {
+        over "base_link_14" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_shoulder_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/L_shoulder_cover_link_00>
+    )
+    {
+        over "L_shoulder_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_shoulder_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_shoulder_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_shoulder_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_shoulder_cover_link_00>
+    )
+    {
+        over "L_shoulder_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_shoulder_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/R_shoulder_cover_link_00>
+    )
+    {
+        over "R_shoulder_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_shoulder_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_shoulder_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_shoulder_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_shoulder_cover_link_00>
+    )
+    {
+        over "R_shoulder_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link1_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link1_00>
+    )
+    {
+        over "L_link1_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link1_00/VisualMaterials/cad_color_09>
+            custom string urdf:name = "L_link1_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_09" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_09>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link1_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link1_00>
+    )
+    {
+        over "L_link1_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link1_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link1_01>
+    )
+    {
+        over "L_link1_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link1_01/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link1_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link1_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link1_01>
+    )
+    {
+        over "L_link1_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link1_02" (
+        prepend references = @./geometries.usd@</Geometries/L_link1_02>
+    )
+    {
+        over "L_link1_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link1_02/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_link1_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link1_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link1_02>
+    )
+    {
+        over "L_link1_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_XM540_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/L_XM540_cover_link_00>
+    )
+    {
+        over "L_XM540_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_XM540_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_XM540_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_XM540_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_XM540_cover_link_00>
+    )
+    {
+        over "L_XM540_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link2_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_00>
+    )
+    {
+        over "L_link2_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link2_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link2_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link2_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_00>
+    )
+    {
+        over "L_link2_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link2_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_01>
+    )
+    {
+        over "L_link2_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link2_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_link2_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link2_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_01>
+    )
+    {
+        over "L_link2_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link2_02" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_02>
+    )
+    {
+        over "L_link2_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link2_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link2_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link2_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_02>
+    )
+    {
+        over "L_link2_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link2_03" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_03>
+    )
+    {
+        over "L_link2_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link2_03/VisualMaterials/cad_color_15>
+            custom string urdf:name = "L_link2_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link2_03_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_03>
+    )
+    {
+        over "L_link2_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link2_04" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_04>
+    )
+    {
+        over "L_link2_04" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link2_04/VisualMaterials/cad_color_17>
+            custom string urdf:name = "L_link2_04"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_17" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_17>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link2_04_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_04>
+    )
+    {
+        over "L_link2_04" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link2_05" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_05>
+    )
+    {
+        over "L_link2_05" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link2_05/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_link2_05"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link2_05_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link2_05>
+    )
+    {
+        over "L_link2_05" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link3_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_00>
+    )
+    {
+        over "L_link3_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link3_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link3_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link3_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_00>
+    )
+    {
+        over "L_link3_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link3_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_01>
+    )
+    {
+        over "L_link3_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link3_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_link3_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link3_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_01>
+    )
+    {
+        over "L_link3_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link3_02" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_02>
+    )
+    {
+        over "L_link3_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link3_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link3_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link3_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_02>
+    )
+    {
+        over "L_link3_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link3_03" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_03>
+    )
+    {
+        over "L_link3_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link3_03/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_link3_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link3_03_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link3_03>
+    )
+    {
+        over "L_link3_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link4_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_cover_link_00>
+    )
+    {
+        over "L_link4_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link4_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link4_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link4_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_cover_link_00>
+    )
+    {
+        over "L_link4_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link4_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_00>
+    )
+    {
+        over "L_link4_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link4_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link4_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link4_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_00>
+    )
+    {
+        over "L_link4_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link4_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_01>
+    )
+    {
+        over "L_link4_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link4_01/VisualMaterials/cad_color_03>
+            custom string urdf:name = "L_link4_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_03" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_03>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link4_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_01>
+    )
+    {
+        over "L_link4_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link4_02" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_02>
+    )
+    {
+        over "L_link4_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link4_02/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_link4_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link4_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_02>
+    )
+    {
+        over "L_link4_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link4_03" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_03>
+    )
+    {
+        over "L_link4_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link4_03/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link4_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link4_03_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_03>
+    )
+    {
+        over "L_link4_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link4_04" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_04>
+    )
+    {
+        over "L_link4_04" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link4_04/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_link4_04"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link4_04_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link4_04>
+    )
+    {
+        over "L_link4_04" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link5_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_00>
+    )
+    {
+        over "L_link5_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link5_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link5_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link5_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_00>
+    )
+    {
+        over "L_link5_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link5_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_01>
+    )
+    {
+        over "L_link5_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link5_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_link5_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link5_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_01>
+    )
+    {
+        over "L_link5_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link5_02" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_02>
+    )
+    {
+        over "L_link5_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link5_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link5_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link5_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_02>
+    )
+    {
+        over "L_link5_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link5_03" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_03>
+    )
+    {
+        over "L_link5_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link5_03/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_link5_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link5_03_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link5_03>
+    )
+    {
+        over "L_link5_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link6_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_cover_link_00>
+    )
+    {
+        over "L_link6_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link6_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link6_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link6_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_cover_link_00>
+    )
+    {
+        over "L_link6_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link6_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_00>
+    )
+    {
+        over "L_link6_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link6_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link6_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link6_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_00>
+    )
+    {
+        over "L_link6_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link6_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_01>
+    )
+    {
+        over "L_link6_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link6_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_link6_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link6_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_01>
+    )
+    {
+        over "L_link6_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link6_02" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_02>
+    )
+    {
+        over "L_link6_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link6_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link6_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link6_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_02>
+    )
+    {
+        over "L_link6_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link6_03" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_03>
+    )
+    {
+        over "L_link6_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link6_03/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_link6_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link6_03_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link6_03>
+    )
+    {
+        over "L_link6_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link7_00" (
+        prepend references = @./geometries.usd@</Geometries/L_link7_00>
+    )
+    {
+        over "L_link7_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link7_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_link7_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link7_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link7_00>
+    )
+    {
+        over "L_link7_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_link7_01" (
+        prepend references = @./geometries.usd@</Geometries/L_link7_01>
+    )
+    {
+        over "L_link7_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_link7_01/VisualMaterials/cad_color_11>
+            custom string urdf:name = "L_link7_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_link7_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_link7_01>
+    )
+    {
+        over "L_link7_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_gripper_base_00" (
+        prepend references = @./geometries.usd@</Geometries/L_gripper_base_00>
+    )
+    {
+        over "L_gripper_base_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_gripper_base_00/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_gripper_base_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_gripper_base_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_gripper_base_00>
+    )
+    {
+        over "L_gripper_base_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_gripper_base_01" (
+        prepend references = @./geometries.usd@</Geometries/L_gripper_base_01>
+    )
+    {
+        over "L_gripper_base_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_gripper_base_01/VisualMaterials/cad_color_15>
+            custom string urdf:name = "L_gripper_base_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_gripper_base_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_gripper_base_01>
+    )
+    {
+        over "L_gripper_base_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_gripper_base_02" (
+        prepend references = @./geometries.usd@</Geometries/L_gripper_base_02>
+    )
+    {
+        over "L_gripper_base_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_gripper_base_02/VisualMaterials/cad_color_23>
+            custom string urdf:name = "L_gripper_base_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_gripper_base_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_gripper_base_02>
+    )
+    {
+        over "L_gripper_base_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_finger_left_00" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_left_00>
+    )
+    {
+        over "L_finger_left_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_finger_left_00/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_finger_left_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_finger_left_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_left_00>
+    )
+    {
+        over "L_finger_left_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_finger_left_01" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_left_01>
+    )
+    {
+        over "L_finger_left_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_finger_left_01/VisualMaterials/cad_color_15>
+            custom string urdf:name = "L_finger_left_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_finger_left_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_left_01>
+    )
+    {
+        over "L_finger_left_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_finger_left_02" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_left_02>
+    )
+    {
+        over "L_finger_left_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_finger_left_02/VisualMaterials/red_FF5544>
+            custom string urdf:name = "L_finger_left_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "red_FF5544" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/red_FF5544>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_finger_left_02_1" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_left_02>
+    )
+    {
+        over "L_finger_left_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_finger_right_00" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_right_00>
+    )
+    {
+        over "L_finger_right_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_finger_right_00/VisualMaterials/cad_color_08>
+            custom string urdf:name = "L_finger_right_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_finger_right_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_right_00>
+    )
+    {
+        over "L_finger_right_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_finger_right_01" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_right_01>
+    )
+    {
+        over "L_finger_right_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_finger_right_01/VisualMaterials/red_FF5544>
+            custom string urdf:name = "L_finger_right_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "red_FF5544" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/red_FF5544>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_finger_right_01_1" (
+        prepend references = @./geometries.usd@</Geometries/L_finger_right_01>
+    )
+    {
+        over "L_finger_right_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "L_joint7_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/L_joint7_cover_link_00>
+    )
+    {
+        over "L_joint7_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/L_joint7_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "L_joint7_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "L_joint7_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/L_joint7_cover_link_00>
+    )
+    {
+        over "L_joint7_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link1_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link1_00>
+    )
+    {
+        over "R_link1_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link1_00/VisualMaterials/cad_color_09>
+            custom string urdf:name = "R_link1_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_09" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_09>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link1_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link1_00>
+    )
+    {
+        over "R_link1_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link1_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link1_01>
+    )
+    {
+        over "R_link1_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link1_01/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link1_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link1_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link1_01>
+    )
+    {
+        over "R_link1_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link1_02" (
+        prepend references = @./geometries.usd@</Geometries/R_link1_02>
+    )
+    {
+        over "R_link1_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link1_02/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_link1_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link1_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link1_02>
+    )
+    {
+        over "R_link1_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_XM540_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/R_XM540_cover_link_00>
+    )
+    {
+        over "R_XM540_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_XM540_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_XM540_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_XM540_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_XM540_cover_link_00>
+    )
+    {
+        over "R_XM540_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link2_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_00>
+    )
+    {
+        over "R_link2_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link2_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link2_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link2_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_00>
+    )
+    {
+        over "R_link2_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link2_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_01>
+    )
+    {
+        over "R_link2_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link2_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_link2_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link2_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_01>
+    )
+    {
+        over "R_link2_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link2_02" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_02>
+    )
+    {
+        over "R_link2_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link2_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link2_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link2_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_02>
+    )
+    {
+        over "R_link2_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link2_03" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_03>
+    )
+    {
+        over "R_link2_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link2_03/VisualMaterials/cad_color_15>
+            custom string urdf:name = "R_link2_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link2_03_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_03>
+    )
+    {
+        over "R_link2_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link2_04" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_04>
+    )
+    {
+        over "R_link2_04" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link2_04/VisualMaterials/cad_color_17>
+            custom string urdf:name = "R_link2_04"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_17" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_17>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link2_04_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_04>
+    )
+    {
+        over "R_link2_04" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link2_05" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_05>
+    )
+    {
+        over "R_link2_05" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link2_05/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_link2_05"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link2_05_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link2_05>
+    )
+    {
+        over "R_link2_05" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link3_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_00>
+    )
+    {
+        over "R_link3_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link3_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link3_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link3_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_00>
+    )
+    {
+        over "R_link3_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link3_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_01>
+    )
+    {
+        over "R_link3_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link3_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_link3_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link3_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_01>
+    )
+    {
+        over "R_link3_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link3_02" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_02>
+    )
+    {
+        over "R_link3_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link3_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link3_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link3_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_02>
+    )
+    {
+        over "R_link3_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link3_03" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_03>
+    )
+    {
+        over "R_link3_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link3_03/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_link3_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link3_03_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link3_03>
+    )
+    {
+        over "R_link3_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link4_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_cover_link_00>
+    )
+    {
+        over "R_link4_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link4_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link4_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link4_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_cover_link_00>
+    )
+    {
+        over "R_link4_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link4_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_00>
+    )
+    {
+        over "R_link4_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link4_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link4_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link4_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_00>
+    )
+    {
+        over "R_link4_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link4_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_01>
+    )
+    {
+        over "R_link4_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link4_01/VisualMaterials/cad_color_03>
+            custom string urdf:name = "R_link4_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_03" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_03>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link4_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_01>
+    )
+    {
+        over "R_link4_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link4_02" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_02>
+    )
+    {
+        over "R_link4_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link4_02/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_link4_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link4_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_02>
+    )
+    {
+        over "R_link4_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link4_03" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_03>
+    )
+    {
+        over "R_link4_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link4_03/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link4_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link4_03_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_03>
+    )
+    {
+        over "R_link4_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link4_04" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_04>
+    )
+    {
+        over "R_link4_04" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link4_04/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_link4_04"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link4_04_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link4_04>
+    )
+    {
+        over "R_link4_04" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link5_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_00>
+    )
+    {
+        over "R_link5_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link5_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link5_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link5_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_00>
+    )
+    {
+        over "R_link5_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link5_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_01>
+    )
+    {
+        over "R_link5_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link5_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_link5_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link5_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_01>
+    )
+    {
+        over "R_link5_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link5_02" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_02>
+    )
+    {
+        over "R_link5_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link5_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link5_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link5_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_02>
+    )
+    {
+        over "R_link5_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link5_03" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_03>
+    )
+    {
+        over "R_link5_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link5_03/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_link5_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link5_03_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link5_03>
+    )
+    {
+        over "R_link5_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link6_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_cover_link_00>
+    )
+    {
+        over "R_link6_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link6_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link6_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link6_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_cover_link_00>
+    )
+    {
+        over "R_link6_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link6_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_00>
+    )
+    {
+        over "R_link6_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link6_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link6_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link6_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_00>
+    )
+    {
+        over "R_link6_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link6_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_01>
+    )
+    {
+        over "R_link6_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link6_01/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_link6_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link6_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_01>
+    )
+    {
+        over "R_link6_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link6_02" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_02>
+    )
+    {
+        over "R_link6_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link6_02/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link6_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link6_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_02>
+    )
+    {
+        over "R_link6_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link6_03" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_03>
+    )
+    {
+        over "R_link6_03" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link6_03/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_link6_03"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link6_03_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link6_03>
+    )
+    {
+        over "R_link6_03" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link7_00" (
+        prepend references = @./geometries.usd@</Geometries/R_link7_00>
+    )
+    {
+        over "R_link7_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link7_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_link7_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link7_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link7_00>
+    )
+    {
+        over "R_link7_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_link7_01" (
+        prepend references = @./geometries.usd@</Geometries/R_link7_01>
+    )
+    {
+        over "R_link7_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_link7_01/VisualMaterials/cad_color_11>
+            custom string urdf:name = "R_link7_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_11" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_11>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_link7_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_link7_01>
+    )
+    {
+        over "R_link7_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_gripper_base_00" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_base_00>
+    )
+    {
+        over "R_gripper_base_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_gripper_base_00/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_gripper_base_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_gripper_base_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_base_00>
+    )
+    {
+        over "R_gripper_base_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_gripper_base_01" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_base_01>
+    )
+    {
+        over "R_gripper_base_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_gripper_base_01/VisualMaterials/cad_color_15>
+            custom string urdf:name = "R_gripper_base_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_gripper_base_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_base_01>
+    )
+    {
+        over "R_gripper_base_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_gripper_base_02" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_base_02>
+    )
+    {
+        over "R_gripper_base_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_gripper_base_02/VisualMaterials/cad_color_23>
+            custom string urdf:name = "R_gripper_base_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_23" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_23>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_gripper_base_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_base_02>
+    )
+    {
+        over "R_gripper_base_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_gripper_usb_cable_lock" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_usb_cable_lock>
+    )
+    {
+        over "R_gripper_usb_cable_lock" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_gripper_usb_cable_lock/VisualMaterials/frame_endcap_black>
+            custom string urdf:name = "R_gripper_usb_cable_lock"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "frame_endcap_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/frame_endcap_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_gripper_usb_cable_lock_1" (
+        prepend references = @./geometries.usd@</Geometries/R_gripper_usb_cable_lock>
+    )
+    {
+        over "R_gripper_usb_cable_lock" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_finger_left_00" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_left_00>
+    )
+    {
+        over "R_finger_left_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_finger_left_00/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_finger_left_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_finger_left_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_left_00>
+    )
+    {
+        over "R_finger_left_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_finger_left_01" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_left_01>
+    )
+    {
+        over "R_finger_left_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_finger_left_01/VisualMaterials/red_FF5544>
+            custom string urdf:name = "R_finger_left_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "red_FF5544" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/red_FF5544>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_finger_left_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_left_01>
+    )
+    {
+        over "R_finger_left_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_finger_right_00" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_right_00>
+    )
+    {
+        over "R_finger_right_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_finger_right_00/VisualMaterials/cad_color_08>
+            custom string urdf:name = "R_finger_right_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_08" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_08>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_finger_right_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_right_00>
+    )
+    {
+        over "R_finger_right_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_finger_right_01" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_right_01>
+    )
+    {
+        over "R_finger_right_01" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_finger_right_01/VisualMaterials/cad_color_15>
+            custom string urdf:name = "R_finger_right_01"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_15" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_15>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_finger_right_01_1" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_right_01>
+    )
+    {
+        over "R_finger_right_01" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_finger_right_02" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_right_02>
+    )
+    {
+        over "R_finger_right_02" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_finger_right_02/VisualMaterials/red_FF5544>
+            custom string urdf:name = "R_finger_right_02"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "red_FF5544" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/red_FF5544>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_finger_right_02_1" (
+        prepend references = @./geometries.usd@</Geometries/R_finger_right_02>
+    )
+    {
+        over "R_finger_right_02" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "R_joint7_cover_link_00" (
+        prepend references = @./geometries.usd@</Geometries/R_joint7_cover_link_00>
+    )
+    {
+        over "R_joint7_cover_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/R_joint7_cover_link_00/VisualMaterials/cad_color_02>
+            custom string urdf:name = "R_joint7_cover_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_02" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_02>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "R_joint7_cover_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/R_joint7_cover_link_00>
+    )
+    {
+        over "R_joint7_cover_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "main_column_link_00" (
+        prepend references = @./geometries.usd@</Geometries/main_column_link_00>
+    )
+    {
+        over "main_column_link_00" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/main_column_link_00/VisualMaterials/cad_color_04>
+            custom string urdf:name = "main_column_link_00"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_04" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_04>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "main_column_link_00_1" (
+        prepend references = @./geometries.usd@</Geometries/main_column_link_00>
+    )
+    {
+        over "main_column_link_00" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "lower_frame_220mm" (
+        prepend references = @./geometries.usd@</Geometries/lower_frame_220mm>
+    )
+    {
+        over "lower_frame_220mm" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/lower_frame_220mm/VisualMaterials/cad_color_04>
+            custom string urdf:name = "lower_frame_220mm"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "cad_color_04" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/cad_color_04>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "lower_frame_220mm_1" (
+        prepend references = @./geometries.usd@</Geometries/lower_frame_220mm>
+    )
+    {
+        over "lower_frame_220mm" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "lower_frame_endcap_right" (
+        prepend references = @./geometries.usd@</Geometries/lower_frame_endcap_right>
+    )
+    {
+        over "lower_frame_endcap_right" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/lower_frame_endcap_right/VisualMaterials/frame_endcap_black>
+            custom string urdf:name = "lower_frame_endcap_right"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "frame_endcap_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/frame_endcap_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "lower_frame_endcap_right_1" (
+        prepend references = @./geometries.usd@</Geometries/lower_frame_endcap_right>
+    )
+    {
+        over "lower_frame_endcap_right" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "lower_frame_endcap_left" (
+        prepend references = @./geometries.usd@</Geometries/lower_frame_endcap_left>
+    )
+    {
+        over "lower_frame_endcap_left" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/lower_frame_endcap_left/VisualMaterials/frame_endcap_black>
+            custom string urdf:name = "lower_frame_endcap_left"
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "frame_endcap_black" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/frame_endcap_black>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "lower_frame_endcap_left_1" (
+        prepend references = @./geometries.usd@</Geometries/lower_frame_endcap_left>
+    )
+    {
+        over "lower_frame_endcap_left" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+

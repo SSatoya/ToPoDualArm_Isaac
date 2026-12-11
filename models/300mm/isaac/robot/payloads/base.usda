@@ -1,0 +1,3003 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "topoarm"
+    doc = """Generated from Composed Stage of root layer /workspace/ToPoDualArm_Isaac/models/300mm/isaac/robot/.asset-transformer-e5n75gyz/payloads/base.usd
+"""
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "topoarm" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "topoarm"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.0426, -0.63225, 4.4703483e-10), (0.09454969, 0.6323667, 0.34025225), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.0426, -0.63225, 4.4703483e-10), (0.09454969, 0.6323667, 0.34025225)]
+
+    def Scope "Materials"
+    {
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "base_footprint"
+        {
+            def Xform "base_link"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0.02)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "base_link_00" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_00>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_01" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_01>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_02" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_02>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_04" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_04>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_05" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_05>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_06" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_06>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_08" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_08>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_09" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_09>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_10" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_10>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_11" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_11>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_12" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_12>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_13" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_13>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_14" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_14>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "torso_link"
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0.1225)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "L_shoulder_cover_link"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0.025, 0.15)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "L_shoulder_cover_link_00" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/L_shoulder_cover_link_00>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "L_shoulder_cover_link_00_1" (
+                            displayName = "L_shoulder_cover_link_00"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/L_shoulder_cover_link_00_1>
+                            uiHints = {
+                                string displayName = "L_shoulder_cover_link_00"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "R_shoulder_cover_link"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, -0.025, 0.15)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "R_shoulder_cover_link_00" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/R_shoulder_cover_link_00>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "R_shoulder_cover_link_00_1" (
+                            displayName = "R_shoulder_cover_link_00"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/R_shoulder_cover_link_00_1>
+                            uiHints = {
+                                string displayName = "R_shoulder_cover_link_00"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "L_shoulder_mount"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0.0715, 0.15)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "L_link1"
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "L_link1_00" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_link1_00>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_link1_01" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_link1_01>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_link1_02" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_link1_02>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_XM540_cover_link"
+                            {
+                                quatf xformOp:orient = (1, 0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0.06725, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "L_XM540_cover_link_00" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_XM540_cover_link_00>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_XM540_cover_link_00_1" (
+                                    displayName = "L_XM540_cover_link_00"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_XM540_cover_link_00_1>
+                                    uiHints = {
+                                        string displayName = "L_XM540_cover_link_00"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "L_link2"
+                            {
+                                quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0.06725, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "L_link2_00" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_00>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_01" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_01>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_02" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_02>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_03" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_03>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_04" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_04>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_05" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_05>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link3"
+                                {
+                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0.0155, 0, -0.0825)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                    def Xform "L_link3_00" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_00>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link3_01" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_01>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link3_02" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_02>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link3_03" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_03>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link4_cover_link"
+                                    {
+                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                        float3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (-0.00135, 0, -0.068)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                        def Xform "L_link4_cover_link_00" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_cover_link_00>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_cover_link_00_1" (
+                                            displayName = "L_link4_cover_link_00"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_cover_link_00_1>
+                                            uiHints = {
+                                                string displayName = "L_link4_cover_link_00"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+                                    }
+
+                                    def Xform "L_link4"
+                                    {
+                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                        float3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (-0.00135, 0, -0.068)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                        def Xform "L_link4_00" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_00>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_01" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_01>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_02" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_02>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_03" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_03>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_04" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_04>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link5"
+                                        {
+                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                            float3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, -0.064)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                            def Xform "L_link5_00" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_00>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link5_01" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_01>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link5_02" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_02>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link5_03" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_03>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link6_cover_link"
+                                            {
+                                                quatf xformOp:orient = (1, 0, 0, 0)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, -0.0645)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "L_link6_cover_link_00" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_cover_link_00>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_cover_link_00_1" (
+                                                    displayName = "L_link6_cover_link_00"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_cover_link_00_1>
+                                                    uiHints = {
+                                                        string displayName = "L_link6_cover_link_00"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "L_link6"
+                                            {
+                                                quatf xformOp:orient = (1, 0, 0, 0)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, -0.0645)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "L_link6_00" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_00>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_01" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_01>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_02" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_02>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_03" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_03>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link7"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.000195616396, 0.001335752307, -0.06325)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "L_link7_00" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/L_link7_00>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "L_link7_01" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/L_link7_01>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "L_gripper_base"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, -0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "L_gripper_base_00" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/L_gripper_base_00>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "L_gripper_base_01" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/L_gripper_base_01>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "L_gripper_base_02" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/L_gripper_base_02>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "L_finger_left"
+                                                        {
+                                                            quatf xformOp:orient = (0.999895, -0.01449261, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0.015, -0.01815)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "L_finger_left_00" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_left_00>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_left_01" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_left_01>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_left_02" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_left_02>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_left_00_1" (
+                                                                displayName = "L_finger_left_00"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_left_00_1>
+                                                                uiHints = {
+                                                                    string displayName = "L_finger_left_00"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_left_01_1" (
+                                                                displayName = "L_finger_left_01"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_left_01_1>
+                                                                uiHints = {
+                                                                    string displayName = "L_finger_left_01"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_left_02_1" (
+                                                                displayName = "L_finger_left_02"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_left_02_1>
+                                                                uiHints = {
+                                                                    string displayName = "L_finger_left_02"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Cube "L_finger_left_pad" (
+                                                                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                            )
+                                                            {
+                                                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                                uniform token purpose = "guide"
+                                                                double size = 1
+                                                                quatf xformOp:orient = (-0.048500966, 0.9988231, 0, 0)
+                                                                float3 xformOp:scale = (0.02, 0.004, 0.045)
+                                                                double3 xformOp:translate = (0.0173, -0.0030294981, -0.0824120858)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Xform "L_finger_right"
+                                                        {
+                                                            quatf xformOp:orient = (0.999895, 0.01449261, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, -0.015, -0.01815)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "L_finger_right_00" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_right_00>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_right_01" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_right_01>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_right_00_1" (
+                                                                displayName = "L_finger_right_00"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_right_00_1>
+                                                                uiHints = {
+                                                                    string displayName = "L_finger_right_00"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "L_finger_right_01_1" (
+                                                                displayName = "L_finger_right_01"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/L_finger_right_01_1>
+                                                                uiHints = {
+                                                                    string displayName = "L_finger_right_01"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Cube "L_finger_right_pad" (
+                                                                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                            )
+                                                            {
+                                                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                                uniform token purpose = "guide"
+                                                                double size = 1
+                                                                quatf xformOp:orient = (0.9988231, -0.04850157, 0, 0)
+                                                                float3 xformOp:scale = (0.02, 0.004, 0.045)
+                                                                double3 xformOp:translate = (0.0173, 0.0030294981, -0.0824120858)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Xform "L_gripper_base_00_1" (
+                                                            displayName = "L_gripper_base_00"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/L_gripper_base_00_1>
+                                                            uiHints = {
+                                                                string displayName = "L_gripper_base_00"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "L_gripper_base_01_1" (
+                                                            displayName = "L_gripper_base_01"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/L_gripper_base_01_1>
+                                                            uiHints = {
+                                                                string displayName = "L_gripper_base_01"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "L_gripper_base_02_1" (
+                                                            displayName = "L_gripper_base_02"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/L_gripper_base_02_1>
+                                                            uiHints = {
+                                                                string displayName = "L_gripper_base_02"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "L_tcp"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0173, 0, -0.0814)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "L_link7_00_1" (
+                                                        displayName = "L_link7_00"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/L_link7_00_1>
+                                                        uiHints = {
+                                                            string displayName = "L_link7_00"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "L_link7_01_1" (
+                                                        displayName = "L_link7_01"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/L_link7_01_1>
+                                                        uiHints = {
+                                                            string displayName = "L_link7_01"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "L_joint7_cover_link"
+                                                {
+                                                    quatf xformOp:orient = (-0.70710677, 0, 0, 0.70710677)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (-0.000195616396, 0.001335752307, -0.06325)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "L_joint7_cover_link_00" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/L_joint7_cover_link_00>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "L_joint7_cover_link_00_1" (
+                                                        displayName = "L_joint7_cover_link_00"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/L_joint7_cover_link_00_1>
+                                                        uiHints = {
+                                                            string displayName = "L_joint7_cover_link_00"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "L_link6_00_1" (
+                                                    displayName = "L_link6_00"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_00_1>
+                                                    uiHints = {
+                                                        string displayName = "L_link6_00"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_01_1" (
+                                                    displayName = "L_link6_01"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_01_1>
+                                                    uiHints = {
+                                                        string displayName = "L_link6_01"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_02_1" (
+                                                    displayName = "L_link6_02"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_02_1>
+                                                    uiHints = {
+                                                        string displayName = "L_link6_02"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "L_link6_03_1" (
+                                                    displayName = "L_link6_03"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/L_link6_03_1>
+                                                    uiHints = {
+                                                        string displayName = "L_link6_03"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "L_link5_00_1" (
+                                                displayName = "L_link5_00"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_00_1>
+                                                uiHints = {
+                                                    string displayName = "L_link5_00"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link5_01_1" (
+                                                displayName = "L_link5_01"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_01_1>
+                                                uiHints = {
+                                                    string displayName = "L_link5_01"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link5_02_1" (
+                                                displayName = "L_link5_02"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_02_1>
+                                                uiHints = {
+                                                    string displayName = "L_link5_02"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "L_link5_03_1" (
+                                                displayName = "L_link5_03"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/L_link5_03_1>
+                                                uiHints = {
+                                                    string displayName = "L_link5_03"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+                                        }
+
+                                        def Xform "L_link4_00_1" (
+                                            displayName = "L_link4_00"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_00_1>
+                                            uiHints = {
+                                                string displayName = "L_link4_00"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_01_1" (
+                                            displayName = "L_link4_01"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_01_1>
+                                            uiHints = {
+                                                string displayName = "L_link4_01"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_02_1" (
+                                            displayName = "L_link4_02"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_02_1>
+                                            uiHints = {
+                                                string displayName = "L_link4_02"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_03_1" (
+                                            displayName = "L_link4_03"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_03_1>
+                                            uiHints = {
+                                                string displayName = "L_link4_03"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "L_link4_04_1" (
+                                            displayName = "L_link4_04"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/L_link4_04_1>
+                                            uiHints = {
+                                                string displayName = "L_link4_04"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+                                    }
+
+                                    def Xform "L_link3_00_1" (
+                                        displayName = "L_link3_00"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_00_1>
+                                        uiHints = {
+                                            string displayName = "L_link3_00"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link3_01_1" (
+                                        displayName = "L_link3_01"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_01_1>
+                                        uiHints = {
+                                            string displayName = "L_link3_01"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link3_02_1" (
+                                        displayName = "L_link3_02"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_02_1>
+                                        uiHints = {
+                                            string displayName = "L_link3_02"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "L_link3_03_1" (
+                                        displayName = "L_link3_03"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/L_link3_03_1>
+                                        uiHints = {
+                                            string displayName = "L_link3_03"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+
+                                def Xform "L_link2_00_1" (
+                                    displayName = "L_link2_00"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_00_1>
+                                    uiHints = {
+                                        string displayName = "L_link2_00"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_01_1" (
+                                    displayName = "L_link2_01"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_01_1>
+                                    uiHints = {
+                                        string displayName = "L_link2_01"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_02_1" (
+                                    displayName = "L_link2_02"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_02_1>
+                                    uiHints = {
+                                        string displayName = "L_link2_02"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_03_1" (
+                                    displayName = "L_link2_03"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_03_1>
+                                    uiHints = {
+                                        string displayName = "L_link2_03"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_04_1" (
+                                    displayName = "L_link2_04"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_04_1>
+                                    uiHints = {
+                                        string displayName = "L_link2_04"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "L_link2_05_1" (
+                                    displayName = "L_link2_05"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/L_link2_05_1>
+                                    uiHints = {
+                                        string displayName = "L_link2_05"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "L_link1_00_1" (
+                                displayName = "L_link1_00"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_link1_00_1>
+                                uiHints = {
+                                    string displayName = "L_link1_00"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_link1_01_1" (
+                                displayName = "L_link1_01"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_link1_01_1>
+                                uiHints = {
+                                    string displayName = "L_link1_01"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "L_link1_02_1" (
+                                displayName = "L_link1_02"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/L_link1_02_1>
+                                uiHints = {
+                                    string displayName = "L_link1_02"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+                    }
+
+                    def Xform "R_shoulder_mount"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, -0.0715, 0.15)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "R_link1"
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "R_link1_00" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_link1_00>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_link1_01" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_link1_01>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_link1_02" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_link1_02>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_XM540_cover_link"
+                            {
+                                quatf xformOp:orient = (1, 0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, -0.06725, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "R_XM540_cover_link_00" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_XM540_cover_link_00>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_XM540_cover_link_00_1" (
+                                    displayName = "R_XM540_cover_link_00"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_XM540_cover_link_00_1>
+                                    uiHints = {
+                                        string displayName = "R_XM540_cover_link_00"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "R_link2"
+                            {
+                                quatf xformOp:orient = (-0.70710677, 0.70710677, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, -0.06725, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "R_link2_00" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_00>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_01" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_01>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_02" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_02>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_03" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_03>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_04" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_04>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_05" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_05>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link3"
+                                {
+                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0.0155, 0, -0.0825)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                    def Xform "R_link3_00" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_00>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link3_01" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_01>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link3_02" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_02>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link3_03" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_03>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link4_cover_link"
+                                    {
+                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                        float3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, -0.068)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                        def Xform "R_link4_cover_link_00" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_cover_link_00>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_cover_link_00_1" (
+                                            displayName = "R_link4_cover_link_00"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_cover_link_00_1>
+                                            uiHints = {
+                                                string displayName = "R_link4_cover_link_00"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+                                    }
+
+                                    def Xform "R_link4"
+                                    {
+                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                        float3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, -0.068)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                        def Xform "R_link4_00" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_00>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_01" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_01>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_02" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_02>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_03" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_03>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_04" (
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_04>
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link5"
+                                        {
+                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                            float3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, -0.064)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                            def Xform "R_link5_00" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_00>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link5_01" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_01>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link5_02" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_02>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link5_03" (
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_03>
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link6_cover_link"
+                                            {
+                                                quatf xformOp:orient = (1, 0, 0, 0)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, -0.0645)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "R_link6_cover_link_00" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_cover_link_00>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_cover_link_00_1" (
+                                                    displayName = "R_link6_cover_link_00"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_cover_link_00_1>
+                                                    uiHints = {
+                                                        string displayName = "R_link6_cover_link_00"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "R_link6"
+                                            {
+                                                quatf xformOp:orient = (1, 0, 0, 0)
+                                                float3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, -0.0645)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                def Xform "R_link6_00" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_00>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_01" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_01>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_02" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_02>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_03" (
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_03>
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link7"
+                                                {
+                                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, -0.06325)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "R_link7_00" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/R_link7_00>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "R_link7_01" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/R_link7_01>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "R_gripper_base"
+                                                    {
+                                                        quatf xformOp:orient = (1, 0, 0, 0)
+                                                        float3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, -0.028)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                        def Xform "R_gripper_base_00" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_base_00>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_gripper_base_01" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_base_01>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_gripper_base_02" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_base_02>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_gripper_usb_cable_lock" (
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_usb_cable_lock>
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_finger_left"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0.015, -0.01825)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "R_finger_left_00" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_left_00>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_left_01" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_left_01>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_left_00_1" (
+                                                                displayName = "R_finger_left_00"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_left_00_1>
+                                                                uiHints = {
+                                                                    string displayName = "R_finger_left_00"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_left_01_1" (
+                                                                displayName = "R_finger_left_01"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_left_01_1>
+                                                                uiHints = {
+                                                                    string displayName = "R_finger_left_01"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Cube "R_finger_left_pad" (
+                                                                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                            )
+                                                            {
+                                                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                                uniform token purpose = "guide"
+                                                                double size = 1
+                                                                quatf xformOp:orient = (-0.048500966, 0.9988231, 0, 0)
+                                                                float3 xformOp:scale = (0.02, 0.004, 0.045)
+                                                                double3 xformOp:translate = (0.0173, -0.0030294981, -0.0824120858)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Xform "R_finger_right"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, -0.015, -0.01825)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                            def Xform "R_finger_right_00" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_right_00>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_right_01" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_right_01>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_right_02" (
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_right_02>
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_right_00_1" (
+                                                                displayName = "R_finger_right_00"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_right_00_1>
+                                                                uiHints = {
+                                                                    string displayName = "R_finger_right_00"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_right_01_1" (
+                                                                displayName = "R_finger_right_01"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_right_01_1>
+                                                                uiHints = {
+                                                                    string displayName = "R_finger_right_01"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Xform "R_finger_right_02_1" (
+                                                                displayName = "R_finger_right_02"
+                                                                instanceable = true
+                                                                prepend references = @./instances.usda@</Instances/R_finger_right_02_1>
+                                                                uiHints = {
+                                                                    string displayName = "R_finger_right_02"
+                                                                }
+                                                            )
+                                                            {
+                                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                                double3 xformOp:scale = (1, 1, 1)
+                                                                double3 xformOp:translate = (0, 0, 0)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+
+                                                            def Cube "R_finger_right_pad" (
+                                                                prepend apiSchemas = ["PhysicsCollisionAPI"]
+                                                            )
+                                                            {
+                                                                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                                                uniform token purpose = "guide"
+                                                                double size = 1
+                                                                quatf xformOp:orient = (0.9988231, -0.04850157, 0, 0)
+                                                                float3 xformOp:scale = (0.02, 0.004, 0.045)
+                                                                double3 xformOp:translate = (0.0173, 0.0030294981, -0.0824120858)
+                                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                            }
+                                                        }
+
+                                                        def Xform "R_gripper_base_00_1" (
+                                                            displayName = "R_gripper_base_00"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_base_00_1>
+                                                            uiHints = {
+                                                                string displayName = "R_gripper_base_00"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_gripper_base_01_1" (
+                                                            displayName = "R_gripper_base_01"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_base_01_1>
+                                                            uiHints = {
+                                                                string displayName = "R_gripper_base_01"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_gripper_base_02_1" (
+                                                            displayName = "R_gripper_base_02"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_base_02_1>
+                                                            uiHints = {
+                                                                string displayName = "R_gripper_base_02"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_gripper_usb_cable_lock_1" (
+                                                            displayName = "R_gripper_usb_cable_lock"
+                                                            instanceable = true
+                                                            prepend references = @./instances.usda@</Instances/R_gripper_usb_cable_lock_1>
+                                                            uiHints = {
+                                                                string displayName = "R_gripper_usb_cable_lock"
+                                                            }
+                                                        )
+                                                        {
+                                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                                            double3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0, 0, 0)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+
+                                                        def Xform "R_tcp"
+                                                        {
+                                                            quatf xformOp:orient = (1, 0, 0, 0)
+                                                            float3 xformOp:scale = (1, 1, 1)
+                                                            double3 xformOp:translate = (0.0173, 0, -0.0815)
+                                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                        }
+                                                    }
+
+                                                    def Xform "R_link7_00_1" (
+                                                        displayName = "R_link7_00"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/R_link7_00_1>
+                                                        uiHints = {
+                                                            string displayName = "R_link7_00"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "R_link7_01_1" (
+                                                        displayName = "R_link7_01"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/R_link7_01_1>
+                                                        uiHints = {
+                                                            string displayName = "R_link7_01"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "R_joint7_cover_link"
+                                                {
+                                                    quatf xformOp:orient = (-0.70710677, 0, 0, 0.70710677)
+                                                    float3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, -0.06325)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                                    def Xform "R_joint7_cover_link_00" (
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/R_joint7_cover_link_00>
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+
+                                                    def Xform "R_joint7_cover_link_00_1" (
+                                                        displayName = "R_joint7_cover_link_00"
+                                                        instanceable = true
+                                                        prepend references = @./instances.usda@</Instances/R_joint7_cover_link_00_1>
+                                                        uiHints = {
+                                                            string displayName = "R_joint7_cover_link_00"
+                                                        }
+                                                    )
+                                                    {
+                                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                                        double3 xformOp:scale = (1, 1, 1)
+                                                        double3 xformOp:translate = (0, 0, 0)
+                                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                    }
+                                                }
+
+                                                def Xform "R_link6_00_1" (
+                                                    displayName = "R_link6_00"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_00_1>
+                                                    uiHints = {
+                                                        string displayName = "R_link6_00"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_01_1" (
+                                                    displayName = "R_link6_01"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_01_1>
+                                                    uiHints = {
+                                                        string displayName = "R_link6_01"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_02_1" (
+                                                    displayName = "R_link6_02"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_02_1>
+                                                    uiHints = {
+                                                        string displayName = "R_link6_02"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+
+                                                def Xform "R_link6_03_1" (
+                                                    displayName = "R_link6_03"
+                                                    instanceable = true
+                                                    prepend references = @./instances.usda@</Instances/R_link6_03_1>
+                                                    uiHints = {
+                                                        string displayName = "R_link6_03"
+                                                    }
+                                                )
+                                                {
+                                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                                    double3 xformOp:scale = (1, 1, 1)
+                                                    double3 xformOp:translate = (0, 0, 0)
+                                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                                }
+                                            }
+
+                                            def Xform "R_link5_00_1" (
+                                                displayName = "R_link5_00"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_00_1>
+                                                uiHints = {
+                                                    string displayName = "R_link5_00"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link5_01_1" (
+                                                displayName = "R_link5_01"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_01_1>
+                                                uiHints = {
+                                                    string displayName = "R_link5_01"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link5_02_1" (
+                                                displayName = "R_link5_02"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_02_1>
+                                                uiHints = {
+                                                    string displayName = "R_link5_02"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+
+                                            def Xform "R_link5_03_1" (
+                                                displayName = "R_link5_03"
+                                                instanceable = true
+                                                prepend references = @./instances.usda@</Instances/R_link5_03_1>
+                                                uiHints = {
+                                                    string displayName = "R_link5_03"
+                                                }
+                                            )
+                                            {
+                                                quatd xformOp:orient = (1, 0, 0, 0)
+                                                double3 xformOp:scale = (1, 1, 1)
+                                                double3 xformOp:translate = (0, 0, 0)
+                                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                            }
+                                        }
+
+                                        def Xform "R_link4_00_1" (
+                                            displayName = "R_link4_00"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_00_1>
+                                            uiHints = {
+                                                string displayName = "R_link4_00"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_01_1" (
+                                            displayName = "R_link4_01"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_01_1>
+                                            uiHints = {
+                                                string displayName = "R_link4_01"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_02_1" (
+                                            displayName = "R_link4_02"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_02_1>
+                                            uiHints = {
+                                                string displayName = "R_link4_02"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_03_1" (
+                                            displayName = "R_link4_03"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_03_1>
+                                            uiHints = {
+                                                string displayName = "R_link4_03"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+
+                                        def Xform "R_link4_04_1" (
+                                            displayName = "R_link4_04"
+                                            instanceable = true
+                                            prepend references = @./instances.usda@</Instances/R_link4_04_1>
+                                            uiHints = {
+                                                string displayName = "R_link4_04"
+                                            }
+                                        )
+                                        {
+                                            quatd xformOp:orient = (1, 0, 0, 0)
+                                            double3 xformOp:scale = (1, 1, 1)
+                                            double3 xformOp:translate = (0, 0, 0)
+                                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                        }
+                                    }
+
+                                    def Xform "R_link3_00_1" (
+                                        displayName = "R_link3_00"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_00_1>
+                                        uiHints = {
+                                            string displayName = "R_link3_00"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link3_01_1" (
+                                        displayName = "R_link3_01"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_01_1>
+                                        uiHints = {
+                                            string displayName = "R_link3_01"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link3_02_1" (
+                                        displayName = "R_link3_02"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_02_1>
+                                        uiHints = {
+                                            string displayName = "R_link3_02"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "R_link3_03_1" (
+                                        displayName = "R_link3_03"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/R_link3_03_1>
+                                        uiHints = {
+                                            string displayName = "R_link3_03"
+                                        }
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+
+                                def Xform "R_link2_00_1" (
+                                    displayName = "R_link2_00"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_00_1>
+                                    uiHints = {
+                                        string displayName = "R_link2_00"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_01_1" (
+                                    displayName = "R_link2_01"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_01_1>
+                                    uiHints = {
+                                        string displayName = "R_link2_01"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_02_1" (
+                                    displayName = "R_link2_02"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_02_1>
+                                    uiHints = {
+                                        string displayName = "R_link2_02"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_03_1" (
+                                    displayName = "R_link2_03"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_03_1>
+                                    uiHints = {
+                                        string displayName = "R_link2_03"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_04_1" (
+                                    displayName = "R_link2_04"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_04_1>
+                                    uiHints = {
+                                        string displayName = "R_link2_04"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "R_link2_05_1" (
+                                    displayName = "R_link2_05"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/R_link2_05_1>
+                                    uiHints = {
+                                        string displayName = "R_link2_05"
+                                    }
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "R_link1_00_1" (
+                                displayName = "R_link1_00"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_link1_00_1>
+                                uiHints = {
+                                    string displayName = "R_link1_00"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_link1_01_1" (
+                                displayName = "R_link1_01"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_link1_01_1>
+                                uiHints = {
+                                    string displayName = "R_link1_01"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "R_link1_02_1" (
+                                displayName = "R_link1_02"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/R_link1_02_1>
+                                uiHints = {
+                                    string displayName = "R_link1_02"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+                    }
+                }
+
+                def Xform "main_column_link"
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "main_column_link_00" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/main_column_link_00>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "main_column_link_00_1" (
+                        displayName = "main_column_link_00"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/main_column_link_00_1>
+                        uiHints = {
+                            string displayName = "main_column_link_00"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "lower_frame_link"
+                {
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "lower_frame_220mm" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/lower_frame_220mm>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "lower_frame_endcap_right" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/lower_frame_endcap_right>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "lower_frame_endcap_left" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/lower_frame_endcap_left>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "lower_frame_220mm_1" (
+                        displayName = "lower_frame_220mm"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/lower_frame_220mm_1>
+                        uiHints = {
+                            string displayName = "lower_frame_220mm"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "lower_frame_endcap_right_1" (
+                        displayName = "lower_frame_endcap_right"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/lower_frame_endcap_right_1>
+                        uiHints = {
+                            string displayName = "lower_frame_endcap_right"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "lower_frame_endcap_left_1" (
+                        displayName = "lower_frame_endcap_left"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/lower_frame_endcap_left_1>
+                        uiHints = {
+                            string displayName = "lower_frame_endcap_left"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "base_link_00_1" (
+                    displayName = "base_link_00"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_00_1>
+                    uiHints = {
+                        string displayName = "base_link_00"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_01_1" (
+                    displayName = "base_link_01"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_01_1>
+                    uiHints = {
+                        string displayName = "base_link_01"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_02_1" (
+                    displayName = "base_link_02"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_02_1>
+                    uiHints = {
+                        string displayName = "base_link_02"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_04_1" (
+                    displayName = "base_link_04"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_04_1>
+                    uiHints = {
+                        string displayName = "base_link_04"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_05_1" (
+                    displayName = "base_link_05"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_05_1>
+                    uiHints = {
+                        string displayName = "base_link_05"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_06_1" (
+                    displayName = "base_link_06"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_06_1>
+                    uiHints = {
+                        string displayName = "base_link_06"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_08_1" (
+                    displayName = "base_link_08"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_08_1>
+                    uiHints = {
+                        string displayName = "base_link_08"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_09_1" (
+                    displayName = "base_link_09"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_09_1>
+                    uiHints = {
+                        string displayName = "base_link_09"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_10_1" (
+                    displayName = "base_link_10"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_10_1>
+                    uiHints = {
+                        string displayName = "base_link_10"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_11_1" (
+                    displayName = "base_link_11"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_11_1>
+                    uiHints = {
+                        string displayName = "base_link_11"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_12_1" (
+                    displayName = "base_link_12"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_12_1>
+                    uiHints = {
+                        string displayName = "base_link_12"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_13_1" (
+                    displayName = "base_link_13"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_13_1>
+                    uiHints = {
+                        string displayName = "base_link_13"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "base_link_14_1" (
+                    displayName = "base_link_14"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/base_link_14_1>
+                    uiHints = {
+                        string displayName = "base_link_14"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+
