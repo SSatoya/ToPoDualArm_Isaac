@@ -25,6 +25,10 @@ ToPoDualArm 向けの Isaac Lab タスクパッケージです（`uv` の `src` 
   yaw の上限は ±90°。初回に ±180° まで広げたところ iter 700 以降で success が 0.88 → 0.4 に崩れ
   位置追従も悪化した（アプローチ軸まわりのフルロールは手首 2 DoF ではカバーしきれない）ため、
   事前合意の緩和条件どおり ±90° で頭打ちにした。
+- **学習スケールと結果**: カリキュラムが iter 1000 で全固定になるため、**総イテレーションは 2000 以上が必須**
+  （1000 iter で打ち切ると固定難易度での詰めがなく success 51% で終了した）。4096 envs × 2000 iter の実測:
+  谷（iter 850）で success 0.34 まで落ちたのち回復し、**最終 success 98.5%**・位置誤差 0.058/0.048 m・
+  姿勢誤差 0.09/0.10 rad（約 5°）。モデルは `logs/rsl_rl/reach_topodualarm/2026-12-11_11-41-55/model_1999.pt`。
 - **アクション**: `JointPositionActionCfg(scale=0.5, use_default_offset=True)`。action noise の `std_range` は未設定（rsl_rl の既定に従う）。
 - **curriculum（制御ペナルティ）**: `mdp.modify_reward_weight` を `num_steps=1000` で登録し、`action_rate` を `-0.001`、`joint_vel` に `-0.00025` へ**置き換える**（超過後に一度だけ切り替わる方式で、滑らかな減衰ではない）。`common_step_counter` は 1 対話ステップで +1 なので、`num_steps_per_env=24` なら約 42 イテレーションで切り替わる。
 
