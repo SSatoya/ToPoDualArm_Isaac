@@ -18,9 +18,7 @@ if TYPE_CHECKING:
     from isaaclab.managers import SceneEntityCfg
 
 
-def tcp_position_command_error(
-    env: ManagerBasedRLEnv, command_name: str, asset_cfg: SceneEntityCfg
-) -> torch.Tensor:
+def tcp_position_command_error(env: ManagerBasedRLEnv, command_name: str, asset_cfg: SceneEntityCfg) -> torch.Tensor:
     """Penalize the tracking error of the tool center point using the L2 norm.
 
     Mirrors :func:`isaaclab.envs.mdp.position_command_error` but measures the
@@ -32,9 +30,7 @@ def tcp_position_command_error(
     asset = env.scene[asset_cfg.name]
     command = env.command_manager.get_command(command_name)
     # obtain the desired position in the world frame
-    des_pos_w, _ = combine_frame_transforms(
-        asset.data.root_pos_w.torch, asset.data.root_quat_w.torch, command[:, :3]
-    )
+    des_pos_w, _ = combine_frame_transforms(asset.data.root_pos_w.torch, asset.data.root_quat_w.torch, command[:, :3])
     # current tool center point position in the world frame
     body_pos_w = asset.data.body_pos_w.torch[:, asset_cfg.body_ids][:, 0]  # type: ignore
     term = env.command_manager.get_term(command_name)
@@ -55,4 +51,27 @@ def tcp_position_command_error_tanh(
     yielding a bounded reward in ``[0, 1)``.
     """
     distance = tcp_position_command_error(env, command_name, asset_cfg)
+    return 1 - torch.tanh(distance / std)
+
+
+def tcp_orientation_command_error(env: ManagerBasedRLEnv, command_name: str) -> torch.Tensor:
+    """Penalize the tool center point orientation error using the L2 norm.
+
+    The error is the axis-angle rotation [rad] from the TCP frame to the commanded
+    goal frame.  Reading it from :attr:`TcpPoseCommand.tcp_pose_error` keeps this
+    term, the success check and the reported metrics on the same reference frame.
+    """
+    command = env.command_manager.get_term(command_name)
+    _, rot_error = command.tcp_pose_error  # type: ignore[attr-defined]
+    return torch.linalg.norm(rot_error, dim=-1)
+
+
+def tcp_orientation_command_error_tanh(env: ManagerBasedRLEnv, std: float, command_name: str) -> torch.Tensor:
+    """Reward tracking of the tool center point orientation using the tanh kernel.
+
+    The orientation error [rad] is computed as in
+    :func:`tcp_orientation_command_error` and mapped through a tanh kernel with
+    standard deviation ``std`` [rad], yielding a bounded reward in ``[0, 1)``.
+    """
+    distance = tcp_orientation_command_error(env, command_name)
     return 1 - torch.tanh(distance / std)

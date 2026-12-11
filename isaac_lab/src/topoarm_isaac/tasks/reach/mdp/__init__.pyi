@@ -7,6 +7,12 @@ __all__ = [
     "TcpPoseCommand",
     "TcpPoseCommandCfg",
     "both_pose_commands_success",
+    "goal_yaw_range",
+    "orientation_success_threshold",
+    "reward_weight_ramp",
+    "tcp_orientation_command_error",
+    "tcp_orientation_command_error_tanh",
+    "tcp_orientation_error",
     "tcp_position_command_error",
     "tcp_position_command_error_tanh",
 ]
@@ -15,5 +21,12 @@ __all__ = [
 from isaaclab.envs.mdp import *  # noqa: F401, F403
 
 from .commands import TcpPoseCommand, TcpPoseCommandCfg
-from .rewards import tcp_position_command_error, tcp_position_command_error_tanh
+from .curriculums import goal_yaw_range, orientation_success_threshold, reward_weight_ramp
+from .observations import tcp_orientation_error
+from .rewards import (
+    tcp_orientation_command_error,
+    tcp_orientation_command_error_tanh,
+    tcp_position_command_error,
+    tcp_position_command_error_tanh,
+)
 from .termination import both_pose_commands_success

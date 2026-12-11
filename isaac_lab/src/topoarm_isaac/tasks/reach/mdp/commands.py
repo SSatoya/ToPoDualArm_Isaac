@@ -49,11 +49,16 @@ class TcpPoseCommand(UniformPoseCommand):
         body_quat_w = self.robot.data.body_quat_w.torch[:, self.body_idx]
         return body_pos_w + quat_apply(body_quat_w, self.tool_offset.expand(self.num_envs, 3))
 
-    """
-    Implementation specific functions.
-    """
+    @property
+    def tcp_pose_error(self) -> tuple[torch.Tensor, torch.Tensor]:
+        """Translation and axis-angle error between the goal frame and the TCP.
 
-    def _compute_error(self) -> tuple[torch.Tensor, torch.Tensor]:
+        The returned tensors are expressed in the simulation world frame and have
+        shape (num_envs, 3): the translation error [m] from the TCP to the goal
+        position, and the rotation error [rad] from the TCP orientation to the goal
+        orientation.  Reward, success and metrics all read this property so that
+        they judge the same point and the same frame rotation.
+        """
         # transform command from base frame to simulation world frame
         self.pose_command_w[:, :3], self.pose_command_w[:, 3:] = combine_frame_transforms(
             self.robot.data.root_pos_w.torch,
@@ -62,12 +67,19 @@ class TcpPoseCommand(UniformPoseCommand):
             self.pose_command_b[:, 3:],
         )
         # compute the error at the tool center point
-        pos_error, rot_error = compute_pose_error(
+        return compute_pose_error(
             self.pose_command_w[:, :3],
             self.pose_command_w[:, 3:],
             self.tcp_pos_w,
             self.robot.data.body_quat_w.torch[:, self.body_idx],
         )
+
+    """
+    Implementation specific functions.
+    """
+
+    def _compute_error(self) -> tuple[torch.Tensor, torch.Tensor]:
+        pos_error, rot_error = self.tcp_pose_error
         return torch.linalg.norm(pos_error, dim=-1), torch.linalg.norm(rot_error, dim=-1)
 
     def _debug_vis_callback(self, event):

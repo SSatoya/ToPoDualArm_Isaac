@@ -10,6 +10,7 @@ physics tuning) live under ``config/<robot>/``.  This module only contains the
 structure that is shared by every reach task.
 """
 
+import math
 from dataclasses import MISSING
 
 import isaaclab.envs.mdp as mdp
@@ -111,10 +112,12 @@ class ReachSceneCfg(InteractiveSceneCfg):
 class CommandsCfg:
     """End-effector pose commands.
 
-    Each arm owns one command term. Robot configs fill in ``body_name``, the
-    ``tool_offset_b`` pointing at the tool center point, the workspace ranges
-    and the constant goal orientation, because this task only rewards position
-    tracking.
+    Each arm owns one command term.  Robot configs fill in ``body_name``, the
+    ``tool_offset_b`` pointing at the tool center point, the workspace ranges and
+    the goal orientation ranges.  The latter are configured as a single constant
+    orientation and start rotating only when the curriculum widens
+    :attr:`ranges.yaw` (see :class:`CurriculumCfg`), which is also what makes the
+    success check depend on orientation.
     """
 
     ee_pose_l = reach_mdp.TcpPoseCommandCfg(
@@ -123,7 +126,7 @@ class CommandsCfg:
         resampling_time_range=(4.0, 4.0),
         debug_vis=True,
         position_success_threshold=0.05,
-        # Position-only reach: orientation is not rewarded nor required for success.
+        # the curriculum turns the orientation threshold on once the goal starts rotating
         orientation_success_threshold=None,
         ranges=mdp.UniformPoseCommandCfg.Ranges(
             pos_x=(-0.15, 0.25),
@@ -140,7 +143,7 @@ class CommandsCfg:
         resampling_time_range=(4.0, 4.0),
         debug_vis=True,
         position_success_threshold=0.05,
-        # Position-only reach: orientation is not rewarded nor required for success.
+        # the curriculum turns the orientation threshold on once the goal starts rotating
         orientation_success_threshold=None,
         ranges=mdp.UniformPoseCommandCfg.Ranges(
             pos_x=(-0.15, 0.25),
@@ -180,6 +183,11 @@ class ObservationsCfg:
         )
         ee_pose_l_command = ObsTerm(func=mdp.generated_commands, params={"command_name": "ee_pose_l"})
         ee_pose_r_command = ObsTerm(func=mdp.generated_commands, params={"command_name": "ee_pose_r"})
+        # axis-angle rotation from the TCP orientation onto the goal orientation.  It carries no
+        # information while the goal orientation is constant and becomes the driving signal for
+        # the orientation phase of the curriculum (see ``CurriculumCfg``).
+        ee_orientation_error_l = ObsTerm(func=reach_mdp.tcp_orientation_error, params={"command_name": "ee_pose_l"})
+        ee_orientation_error_r = ObsTerm(func=reach_mdp.tcp_orientation_error, params={"command_name": "ee_pose_r"})
         actions = ObsTerm(func=mdp.last_action)
 
         def __post_init__(self) -> None:
@@ -233,6 +241,10 @@ class RewardsCfg:
     reward and success consistent. An action-magnitude penalty is deliberately
     absent: with a default-offset joint-position action it would punish reaching
     targets far from the zero pose.
+
+    The orientation terms mirror the position terms for the TCP rotation and are
+    configured with weight ``0.0``: the curriculum raises them while it widens the
+    sampled goal yaw, so training starts as a pure position task.
     """
 
     # task terms
@@ -255,6 +267,26 @@ class RewardsCfg:
         func=reach_mdp.tcp_position_command_error_tanh,
         weight=0.12,
         params={"std": 0.1, "asset_cfg": SceneEntityCfg("robot", body_names=MISSING), "command_name": "ee_pose_r"},
+    )
+    ee_orientation_l = RewTerm(
+        func=reach_mdp.tcp_orientation_command_error,
+        weight=0.0,
+        params={"command_name": "ee_pose_l"},
+    )
+    ee_orientation_fine_l = RewTerm(
+        func=reach_mdp.tcp_orientation_command_error_tanh,
+        weight=0.0,
+        params={"std": 0.35, "command_name": "ee_pose_l"},
+    )
+    ee_orientation_r = RewTerm(
+        func=reach_mdp.tcp_orientation_command_error,
+        weight=0.0,
+        params={"command_name": "ee_pose_r"},
+    )
+    ee_orientation_fine_r = RewTerm(
+        func=reach_mdp.tcp_orientation_command_error_tanh,
+        weight=0.0,
+        params={"std": 0.35, "command_name": "ee_pose_r"},
     )
     success = RewTerm(func=mdp.is_terminated_term, weight=10.0, params={"term_keys": ["success"]})
 
@@ -289,6 +321,15 @@ class CurriculumCfg:
     bonus (which otherwise drives PhysX into NaN divergence) but is deliberately
     milder than the cyclo_lab reference (-0.005 / -0.001): on this robot those
     weights slow the reaching task down too much.
+
+    TCP orientation is layered on in three further phases (iteration numbers
+    assume ``num_steps_per_env=24`` of the rsl_rl setup): from 300 to 600 the
+    sampled goal yaw and the orientation reward weights grow together, from 600
+    to 900 the yaw range continues to ±pi, and from 600 on an orientation
+    threshold is required for success and tightened to 0.35 rad (20 deg) by
+    iteration 1000.  The yaw ramp pauses at ±30 deg -- the range the two wrist
+    joints handle comfortably -- before it continues to a full rotation, and one
+    term owns the whole ramp so that a later phase cannot overwrite an earlier one.
     """
 
     action_rate = CurrTerm(
@@ -296,6 +337,39 @@ class CurriculumCfg:
     )
     joint_vel = CurrTerm(
         func=mdp.modify_reward_weight, params={"term_name": "joint_vel", "weight": -0.00025, "num_steps": 1000}
+    )
+
+    goal_yaw = CurrTerm(
+        func=reach_mdp.goal_yaw_range,
+        params={
+            "command_names": ["ee_pose_l", "ee_pose_r"],
+            # hold a fixed orientation while the position task converges, then open the
+            # +/-30 deg the two wrist joints handle before demanding a full rotation
+            "waypoints": [(0.0, 0.0), (300.0, 0.0), (600.0, math.pi / 6), (900.0, math.pi)],
+        },
+    )
+    orientation_weight = CurrTerm(
+        func=reach_mdp.reward_weight_ramp,
+        params={
+            "term_weights": {
+                "ee_orientation_l": (0.0, -0.05),
+                "ee_orientation_fine_l": (0.0, 0.05),
+                "ee_orientation_r": (0.0, -0.05),
+                "ee_orientation_fine_r": (0.0, 0.05),
+            },
+            "start_iteration": 300.0,
+            "end_iteration": 600.0,
+        },
+    )
+    orientation_success = CurrTerm(
+        func=reach_mdp.orientation_success_threshold,
+        params={
+            "command_names": ["ee_pose_l", "ee_pose_r"],
+            "enable_iteration": 600.0,
+            "start_threshold": 0.7,
+            "end_threshold": 0.35,
+            "end_iteration": 1000.0,
+        },
     )
 
 

@@ -11,11 +11,18 @@ ToPoDualArm 向けの Isaac Lab タスクパッケージです（`uv` の `src` 
 タスクの詳細:
 
 - **計測点**: 命令・報酬・成功判定・メトリクスはすべて TCP（`TcpPoseCommand` が rigid body に定数ツールオフセットを適用。オフセットは URDF の `link7 → gripper_base → tcp` 鎖由来）。
-- **目標範囲**（root frame）: x (0.1, 0.35)、y 左 (0.1, 0.3) / 右 (−0.3, −0.1)、z (0.1, 0.3)。成功は位置のみ（両腕同時 5 cm 以内）。
-- **goal の向き**: 固定姿勢（world を y 軸周りに −90°。goal x+ = world z+、y+ = y+、z+ = world x−）。姿勢は報酬・成功に非関与。
-- **報酬**: 左右それぞれ `-0.2 × ‖TCP位置誤差‖` と `+0.12 × (1 - tanh(‖TCP位置誤差‖ / 0.1))`、両腕同時成功で `+10`。制御ペナルティは `action_rate` / `joint_vel`（初期重み `-0.0001`）。
-- **curriculum**: `mdp.modify_reward_weight` を `num_steps=1000` で登録し、`action_rate` を `-0.001`、`joint_vel` に `-0.00025` へ**置き換える**（超過後に一度だけ切り替わる方式で、滑らかな減衰ではない）。`common_step_counter` は 1 対話ステップで +1 なので、`num_steps_per_env=24` なら約 42 イテレーションで切り替わる。
+- **目標範囲**（root frame）: x (0.1, 0.35)、y 左 (0.1, 0.3) / 右 (−0.3, −0.1)、z (0.1, 0.3)。成功条件は両腕同時達成で、位置 5 cm 以内 + （カリキュラム進行後）姿勢誤差 0.35 rad（20°）以内。
+- **goal の向き**: 初期は固定姿勢（world を y 軸周りに −90°。goal x+ = world z+、y+ = y+、z+ = world x−）。手首が `L/R_joint6`・`L/R_joint7` の 2 DoF のため 3 軸ランダムは達成不能であり、**yaw のみ**カリキュラムで広げる（pitch・roll は固定）。
+- **報酬**: 左右それぞれ `-0.2 × ‖TCP位置誤差‖` と `+0.12 × (1 - tanh(‖TCP位置誤差‖ / 0.1))`、両腕同時成功で `+10`。姿勢項（`-0.05 × ‖axis-angle‖` と `+0.05 × (1 - tanh(‖axis-angle‖ / 0.35))`）は初期重み 0 で登録し、カリキュラムで立ち上げる。制御ペナルティは `action_rate` / `joint_vel`（初期重み `-0.0001`）。
+- **姿勢カリキュラム**（`reach/mdp/curriculums.py`、イテレーション番号は `num_steps_per_env=24` 基準。obs に左右の姿勢誤差 axis-angle ベクトルを追加するため**位置のみ学習モデルからの warm start は不可**）:
+  | iter | yaw 範囲（±） | 姿勢報酬重み（tracking / fine） | 姿勢成功閾値 |
+  | --- | --- | --- | --- |
+  | 0–300 | 0（固定姿勢） | 0 / 0（無効） | 無効（位置のみ） |
+  | 300–600 | 0 → 30° | 0 → −0.05 / 0 → +0.05 | 無効 |
+  | 600–900 | 30° → 180° | −0.05 / +0.05 | 0.7 rad で有効化、線形に締まる |
+  | 900–1000 | 180°（全周） | −0.05 / +0.05 | 最終 **0.35 rad（20°）**（600→1000 の線形） |
 - **アクション**: `JointPositionActionCfg(scale=0.5, use_default_offset=True)`。action noise の `std_range` は未設定（rsl_rl の既定に従う）。
+- **curriculum（制御ペナルティ）**: `mdp.modify_reward_weight` を `num_steps=1000` で登録し、`action_rate` を `-0.001`、`joint_vel` に `-0.00025` へ**置き換える**（超過後に一度だけ切り替わる方式で、滑らかな減衰ではない）。`common_step_counter` は 1 対話ステップで +1 なので、`num_steps_per_env=24` なら約 42 イテレーションで切り替わる。
 
 > [!NOTE]
 > コミット `f44a1cd` のメッセージにある「curriculum で線形減衰（1.0 → 0.1）」「`std_range (0.05, 1.6)`」は誤りです。

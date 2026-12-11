@@ -60,9 +60,11 @@ class TopoDualArmReachEnvCfg(ReachEnvCfg):
             command.ranges.pos_x = (0.1, 0.35)
             command.ranges.pos_y = y_range
             command.ranges.pos_z = (0.1, 0.3)
-            # constant goal frame orientation: rotate the world frame -90 deg
-            # about y, so the goal axes read x+ -> world z+, y+ -> world y+,
-            # z+ -> world x- (task rewards position only).
+            # goal frame orientation: rotate the world frame -90 deg about y, so the
+            # goal axes read x+ -> world z+, y+ -> world y+, z+ -> world x-.  The yaw
+            # range stays at zero here and is widened by the curriculum; keeping roll
+            # and pitch fixed is what makes every sampled orientation reachable with
+            # the two wrist joints.
             command.ranges.roll = (0.0, 0.0)
             command.ranges.pitch = (-math.pi / 2, -math.pi / 2)
             command.ranges.yaw = (0.0, 0.0)
