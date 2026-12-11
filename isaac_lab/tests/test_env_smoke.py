@@ -114,8 +114,8 @@ def test_reach_env_zero_agent_and_grid_positions():
         (7200, 0.0, 0.0, None),  # iteration 300: still position only
         (10800, math.pi / 12, -0.025, None),  # 450: halfway through the first ramp
         (14400, math.pi / 6, -0.05, 0.7),  # 600: wrist range open, threshold switched on
-        (21600, math.pi, -0.05, 0.4375),  # 900: a full rotation is demanded
-        (24000, math.pi, -0.05, 0.35),  # 1000: the target tolerance of 20 deg
+        (21600, math.pi / 2, -0.05, 0.4375),  # 900: yaw capped at +/-90 deg (full rotation diverged)
+        (24000, math.pi / 2, -0.05, 0.35),  # 1000: the target tolerance of 20 deg
     ):
         env.common_step_counter = counter
         env.curriculum_manager.compute()

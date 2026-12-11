@@ -325,11 +325,14 @@ class CurriculumCfg:
     TCP orientation is layered on in three further phases (iteration numbers
     assume ``num_steps_per_env=24`` of the rsl_rl setup): from 300 to 600 the
     sampled goal yaw and the orientation reward weights grow together, from 600
-    to 900 the yaw range continues to ±pi, and from 600 on an orientation
+    to 750 the yaw range continues to ±pi/2, and from 600 on an orientation
     threshold is required for success and tightened to 0.35 rad (20 deg) by
     iteration 1000.  The yaw ramp pauses at ±30 deg -- the range the two wrist
-    joints handle comfortably -- before it continues to a full rotation, and one
-    term owns the whole ramp so that a later phase cannot overwrite an earlier one.
+    joints handle comfortably -- before it continues, and it stops at ±90 deg:
+    the first full run opened the yaw to ±pi and success collapsed from 0.88 to
+    ~0.4 there, dragging position tracking down with it (a full roll about the
+    approach axis is what the 2-DoF wrist cannot cover).  One term owns the
+    whole ramp so that a later phase cannot overwrite an earlier one.
     """
 
     action_rate = CurrTerm(
@@ -344,8 +347,9 @@ class CurriculumCfg:
         params={
             "command_names": ["ee_pose_l", "ee_pose_r"],
             # hold a fixed orientation while the position task converges, then open the
-            # +/-30 deg the two wrist joints handle before demanding a full rotation
-            "waypoints": [(0.0, 0.0), (300.0, 0.0), (600.0, math.pi / 6), (900.0, math.pi)],
+            # +/-30 deg the two wrist joints handle; cap at +/-90 deg -- a full rotation
+            # made success (and with it position tracking) collapse in the first run
+            "waypoints": [(0.0, 0.0), (300.0, 0.0), (600.0, math.pi / 6), (750.0, math.pi / 2)],
         },
     )
     orientation_weight = CurrTerm(
