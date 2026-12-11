@@ -30,3 +30,11 @@ wandb/
 **/.vscode/settings.json
 **/.vscode/launch.json
 **/pyrightconfig.json
+
+# Generated RL training logs from isaac_lab
+/isaac_lab/logs/
+
+# Generated pytest report XML files inside isaac_lab/tests
+/isaac_lab/tests/test-reports-*.xml
+/isaac_lab/tests/test-journal-*.jsonl
+/isaac_lab/tests/hang-dumps/
