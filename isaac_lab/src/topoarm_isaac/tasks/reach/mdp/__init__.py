@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""This sub-module contains the functions that are specific to the environment."""
+"""Reach-specific MDP terms (Isaac Lab terms are re-exported lazily)."""
 
 from isaaclab.utils.module import lazy_export
 

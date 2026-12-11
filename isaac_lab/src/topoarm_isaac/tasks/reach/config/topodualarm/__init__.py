@@ -3,22 +3,19 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
+"""ToPoDualArm reach environments."""
+
 import gymnasium as gym
 
 from . import agents
 
-##
-# Register Gym environments.
-##
-
-
 gym.register(
-    id="TopoarmIsaac-Manipulation-Topodualarm",
+    id="TopoDualArmIsaac-Reach",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,
     kwargs={
-        "env_cfg_entry_point": f"{__name__}.env_cfg:ManipulationEnvCfg",
+        "env_cfg_entry_point": f"{__name__}.topodualarm_reach_env_cfg:TopoDualArmReachEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:TopoDualArmReachPPORunnerCfg",
         "default_agent": "rsl_rl",
-        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:PPORunnerCfg",
     },
 )

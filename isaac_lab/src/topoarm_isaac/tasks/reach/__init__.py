@@ -3,4 +3,4 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Task package."""
+"""Reach environments for the project's robots."""

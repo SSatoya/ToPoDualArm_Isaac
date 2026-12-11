@@ -4,10 +4,16 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 __all__ = [
-    "joint_pos_target_l2",
+    "TcpPoseCommand",
+    "TcpPoseCommandCfg",
+    "both_pose_commands_success",
+    "tcp_position_command_error",
+    "tcp_position_command_error_tanh",
 ]
 
 # Forward stable MDP terms lazily, then override with environment-specific terms below.
 from isaaclab.envs.mdp import *  # noqa: F401, F403
 
-from .rewards import joint_pos_target_l2
+from .commands import TcpPoseCommand, TcpPoseCommandCfg
+from .rewards import tcp_position_command_error, tcp_position_command_error_tanh
+from .termination import both_pose_commands_success

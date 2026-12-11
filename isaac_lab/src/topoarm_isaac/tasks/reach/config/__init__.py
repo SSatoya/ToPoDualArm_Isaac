@@ -3,4 +3,4 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Agent configurations for the task."""
+"""Robot-specific reach configurations."""

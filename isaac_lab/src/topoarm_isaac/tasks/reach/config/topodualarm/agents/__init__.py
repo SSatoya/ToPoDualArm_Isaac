@@ -3,4 +3,4 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Task package."""
+"""RL agent configurations for ToPoDualArm reach."""

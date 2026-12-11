@@ -3,26 +3,33 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
+"""PPO configuration for ToPoDualArm reach."""
+
 from isaaclab.utils import configclass
 
 from isaaclab_rl.rsl_rl import RslRlMLPModelCfg, RslRlOnPolicyRunnerCfg, RslRlPpoAlgorithmCfg
 
+from isaaclab_tasks.utils import preset
+
 
 @configclass
-class PPORunnerCfg(RslRlOnPolicyRunnerCfg):
-    num_steps_per_env = 16
-    max_iterations = 150
+class TopoDualArmReachPPORunnerCfg(RslRlOnPolicyRunnerCfg):
+    """PPO runner; gains are intentionally mild for a first working baseline."""
+
+    num_steps_per_env = 24
+    max_iterations = preset(default=1000, smoke=1)
     save_interval = 50
-    experiment_name = "cartpole_direct"
-    obs_groups = {"actor": ["policy"], "critic": ["policy"]}
+    experiment_name = preset(default="reach_topodualarm", smoke="reach_topodualarm_smoke")
+    run_name = ""
+    obs_groups = {"actor": ["policy", "proprio"], "critic": ["policy", "proprio"]}
     actor = RslRlMLPModelCfg(
-        hidden_dims=[32, 32],
+        hidden_dims=[128, 128],
         activation="elu",
         obs_normalization=False,
-        distribution_cfg=RslRlMLPModelCfg.GaussianDistributionCfg(init_std=1.0),
+        distribution_cfg=RslRlMLPModelCfg.GaussianDistributionCfg(init_std=1.0, std_range=(0.05, 1.6)),
     )
     critic = RslRlMLPModelCfg(
-        hidden_dims=[32, 32],
+        hidden_dims=[128, 128],
         activation="elu",
         obs_normalization=False,
     )
@@ -30,8 +37,8 @@ class PPORunnerCfg(RslRlOnPolicyRunnerCfg):
         value_loss_coef=1.0,
         use_clipped_value_loss=True,
         clip_param=0.2,
-        entropy_coef=0.005,
-        num_learning_epochs=5,
+        entropy_coef=0.01,
+        num_learning_epochs=8,
         num_mini_batches=4,
         learning_rate=1.0e-3,
         schedule="adaptive",
