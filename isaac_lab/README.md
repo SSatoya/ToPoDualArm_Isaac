@@ -1,136 +1,178 @@
 # topoarm_isaac
 
-An installable downstream Isaac Lab task package with a standard uv `src` layout.
+ToPoDualArm 向けの Isaac Lab タスクパッケージです（`uv` の `src` レイアウト準拠）。
 
-The registered tasks are:
-- `TopoarmIsaac-Manipulation-Topodualarm`
+## 登録タスク
 
+| タスク名 | 内容 | デフォルト物理エンジン | 切替可能なプリセット (`physics=...`) |
+| --- | --- | --- | --- |
+| `TopoDualArmIsaac-Reach` | 両腕 TCP（USD の `L_tcp`/`R_tcp`、`L_link7`/`R_link7` から約 11 cm 先）のリーチング（14 軸：片腕 7 軸の関節位置制御）。グリッパー・mimic ジョイント・カメラは対象外 | `isaacsim_physx` | `newton_mjwarp`, `newton_kamino`, `ovphysx` |
 
-## Installation
+タスクの詳細:
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then create the project environment. The default
-environment uses the Newton backend and does not install Isaac Sim:
+- **計測点**: 命令・報酬・成功判定・メトリクスはすべて TCP（`TcpPoseCommand` が rigid body に定数ツールオフセットを適用。オフセットは URDF の `link7 → gripper_base → tcp` 鎖由来）。
+- **目標範囲**（root frame）: x (0.1, 0.35)、y 左 (0.1, 0.3) / 右 (−0.3, −0.1)、z (0.1, 0.3)。成功は位置のみ（両腕同時 5 cm 以内）。
+- **goal の向き**: 固定姿勢（world を y 軸周りに −90°。goal x+ = world z+、y+ = y+、z+ = world x−）。姿勢は報酬・成功に非関与。
+
+---
+
+## クイックスタート（Docker コンテナ内）
+
+`docker/container.sh` で起動した `topoarm_isaac_lab` コンテナ内から実行します。
+
+### 1. 動作確認
 
 ```bash
+# タスク一覧と利用可能な物理プリセットを確認
+isaaclab list_envs --show_presets
+
+# ポリシーなしで環境を起動して動作確認
+isaaclab zero_agent --task TopoDualArmIsaac-Reach --num_envs 2
+```
+
+### 2. 学習・推論（Play）
+
+> [!NOTE]
+> 学習ログは `isaac_lab/logs/` に相対解決されるため、`train` / `play` は **`isaac_lab/` ディレクトリから実行**してください
+> （`--checkpoint latest` は実行ディレクトリの `logs/` を探します。詳細は `docs/TROUBLESHOOTING.md`）。
+
+```bash
+# スモークテスト（1 イテレーションだけ回して動作確認）
+isaaclab train --rl_library rsl_rl --task TopoDualArmIsaac-Reach \
+  --num_envs 64 presets=smoke
+
+# 学習の実行
+isaaclab train --rl_library rsl_rl --task TopoDualArmIsaac-Reach --num_envs 256
+
+# 学習済みモデルの再生（推論）
+# newton viewer
+isaaclab play --rl_library rsl_rl --task TopoDualArmIsaac-Reach --checkpoint latest
+# isaac sim
+isaaclab play --rl_library rsl_rl --task TopoDualArmIsaac-Reach --checkpoint latest  --vis kit  
+```
+
+### 3. 物理エンジンの切替・アセット確認
+
+```bash
+# タスク定義を変えずに物理バックエンドだけ切り替える
+isaaclab zero_agent --task TopoDualArmIsaac-Reach --num_envs 2 \
+  physics=newton_mjwarp
+
+# アセット・関節名・エンドエフェクタ位置・観測形状の確認
+cd /workspace/ToPoDualArm_Isaac/isaac_lab
+isaaclab -p scripts/inspect_asset.py --num_envs 1
+```
+
+---
+
+## その他の実行コマンド
+
+汎用コマンド（`uv` 環境では先頭に `uv run` を付けて実行します）。
+
+```bash
+# ランダムアクションでの動作確認
+isaaclab random_agent --task TopoDualArmIsaac-Reach --num_envs 16
+
+# マルチ GPU での分散学習
+isaaclab train_multigpu --rl_library rsl_rl --task TopoDualArmIsaac-Reach --num_gpus 2
+
+# 実行速度・学習のベンチマーク
+isaaclab benchmark runtime --task TopoDualArmIsaac-Reach --num_envs 16 --num_steps 1000
+isaaclab benchmark training --rl_library rsl_rl --task TopoDualArmIsaac-Reach --max_iterations 10
+```
+
+---
+
+## ディレクトリ構成とアセット
+
+```text
+isaac_lab/
+├── scripts/
+│   └── inspect_asset.py                 # アセット・関節・観測の検査スクリプト
+├── src/topoarm_isaac/
+│   ├── assets/
+│   │   ├── robot.py                     # TOPO_DUAL_ARM_CFG / TOPO_DUAL_ARM_USD 定義
+│   │   └── data/                        # プロジェクト固有データ配置先 (TOPOARM_ISAAC_ASSETS_DIR)
+│   └── tasks/
+│       └── reach/
+│           ├── reach_env_cfg.py         # タスク共通の MDP 構成
+│           ├── mdp/                     # カスタム MDP 項
+│           └── config/topodualarm/      # ロボット固有のシーン・登録・エージェント設定
+└── tests/
+```
+
+- **タスク・ロボットの拡張:** 別ロボットは `reach/config/topodualarm` と同階層に、別タスクは `tasks/reach` と同階層にディレクトリを作成します。
+- **USD アセットの参照:** `models/300mm/isaac` にある USD ファイルをコピーせず**直接参照**しています。
+
+```python
+from topoarm_isaac.assets.robot import TOPO_DUAL_ARM_CFG, TOPO_DUAL_ARM_USD
+
+print(TOPO_DUAL_ARM_USD)  # <repo>/models/300mm/isaac/robot_with_pan_tilt/robot_with_pan_tilt.usda
+```
+
+- **パスの上書き:** wheel インストール等で配置が異なる場合は、環境変数 `TOPOARM_ISAAC_MODELS_DIR` でモデルルートを上書きできます。
+- **アクチュエータ設定:** ゲインは `models/300mm/isaac/scripts/configure_joints.py` に基づいて Python 側で定義しており、USD ファイル自体は書き換えません。グリッパーと mimic ジョイントはデフォルト姿勢に固定され、アクション・観測から除外されています。
+
+---
+
+## ローカル環境（`uv`）でのセットアップ
+
+Docker を使わずローカルの [uv](https://docs.astral.sh/uv/getting-started/installation/) で環境を作る場合の手順です。
+
+```bash
+# デフォルト環境の作成（Newton バックエンドのみ。Isaac Sim は含まれません）
 uv sync
 ```
 
-This project's `pyproject.toml` uses editable relative paths to an Isaac Lab source checkout. Update
-`[tool.uv.sources]` if either directory moves.
-
-The project forwards every optional extra declared by the Isaac Lab package used to create it, including physics,
-rendering, visualizer, RL, teleoperation, and development features. Inspect `pyproject.toml` for the complete list and
-pass each required extra to `uv run`:
+- `pyproject.toml` は Isaac Lab のソースチェックアウト先を相対パスで editable 参照しています。ディレクトリを移動した場合は `[tool.uv.sources]` を更新してください。
+- 共同開発者と環境を揃えるため、`pyproject.toml` と `uv.lock` はコミットしてください。
+- 必要な物理エンジンや機能は `--extra` で指定して実行します（全一覧は `pyproject.toml` を参照）。
 
 ```bash
-# Standalone OV PhysX
-uv run --extra ovphysx isaaclab random_agent --task <TASK_NAME> physics=ovphysx
+# スタンドアロン OV PhysX
+uv run --extra ovphysx isaaclab random_agent --task TopoDualArmIsaac-Reach physics=ovphysx
 
-# Isaac Sim with PhysX and RTX rendering
-uv run --extra isaacsim isaaclab random_agent --task <TASK_NAME> physics=isaacsim_physx
+# PhysX + RTX レンダリング付き Isaac Sim
+uv run --extra isaacsim isaaclab random_agent --task TopoDualArmIsaac-Reach physics=isaacsim_physx
 
-# Isaac Sim with the Rerun visualizer
-uv run --extra isaacsim --extra rerun isaaclab random_agent --task <TASK_NAME> --viz rerun
+# Rerun ビジュアライザ付き Isaac Sim
+uv run --extra isaacsim --extra rerun isaaclab random_agent --task TopoDualArmIsaac-Reach --viz rerun
 ```
 
-The `all` extra forwards Isaac Lab's `all` selection. The `ov` extra installs both the `ovphysx` and `ovrtx` runtimes;
-you can also select either independently. Commit `pyproject.toml` and `uv.lock` so collaborators use the same
-environment.
+> `all` extra は Isaac Lab 側の `all` をそのまま引き継ぎます。`ov` extra は `ovphysx` と `ovrtx` の両方を入れますが、個別指定も可能です。
 
-## Run the tasks
+---
 
-Replace the placeholders below with a task listed above and a selected RL library.
+## 開発・エディタ設定
 
-```bash
-# List this project's environments and their available presets
-uv run isaaclab list_envs --show_presets
-
-# Exercise an environment without a trained policy
-uv run isaaclab zero_agent --task <TASK_NAME> --num_envs 16
-uv run isaaclab random_agent --task <TASK_NAME> --num_envs 16
-
-# Train and play
-uv run isaaclab train --rl_library <RL_LIBRARY> --task <TASK_NAME>
-uv run isaaclab play --rl_library <RL_LIBRARY> --task <TASK_NAME> --checkpoint latest
-
-# Distributed training
-uv run isaaclab train_multigpu --rl_library <RL_LIBRARY> --task <TASK_NAME> --num_gpus 2
-
-# Benchmark startup, runtime, training, or play
-uv run isaaclab benchmark runtime --task <TASK_NAME> --num_envs 16 --num_steps 1000
-uv run isaaclab benchmark training --rl_library <RL_LIBRARY> --task <TASK_NAME> --max_iterations 10
-```
-
-Use `physics=<PRESET>` to select one of the presets shown by `isaaclab list_envs`.
-
-## Project structure
-
-Task families live in `src/topoarm_isaac/tasks`. Within a manager-based family, task-wide MDP terms live in `mdp`, while
-robot-specific scenes, registrations, and agent configurations live in `config/topodualarm`. Add another robot by
-creating a sibling of `config/topodualarm`; add another task by creating a sibling task-family directory.
-
-## Project assets
-
-Keep project-owned USD files and related data under `src/topoarm_isaac/assets/data`. The asset module exposes a
-stable path that works from an editable checkout and an installed wheel:
-
-```python
-from topoarm_isaac.assets import TOPOARM_ISAAC_ASSETS_DIR
-
-robot_usd_path = TOPOARM_ISAAC_ASSETS_DIR / "robots" / "my_robot.usd"
-```
-
-Keep asset configuration in the `topoarm_isaac.assets` package and pass `str(robot_usd_path)` to configuration fields that
-expect a string. USD files are configured for Git LFS by the project's `.gitattributes`; install Git LFS before adding
-large binary assets.
-
-## Development
-
-Run the registration test and code-quality checks through the project environment:
+### テストとコード品質チェック
 
 ```bash
 uv run pytest
 uv run pre-commit run --all-files
 ```
 
-The test helpers under `source/isaaclab_tasks/test` in the Isaac Lab repository are not part of the installed
-`isaaclab_tasks` package. Keep test fixtures in this project and use public Isaac Lab APIs. If you copy
-`env_test_utils.py`, it becomes vendored code whose upstream changes you must track.
+> Isaac Lab リポジトリの `source/isaaclab_tasks/test` にあるテストヘルパーは配布パッケージに含まれません。テストフィクスチャは本プロジェクト内で管理し、公開 API を使用してください（`env_test_utils.py` をコピーする場合は上流変更への追従が必要です）。
 
-To configure VS Code or Cursor, run the `setup_python_env` task or invoke its command directly:
+### VS Code / Cursor の補完設定
+
+以下のコマンドで、Isaac Sim 拡張機能や `src` パスを自動解決する `pyrightconfig.json`（Git 管理外）を生成できます。
 
 ```bash
+# 通常
 uv run isaaclab --editor
-```
 
-The setup command selects the active interpreter and writes a git-ignored `pyrightconfig.json`. The resulting
-configuration inherits the project's checked-in Pyright settings and adds the Isaac Sim extensions, project `src` root,
-and any Isaac Lab packages discovered in the active Python environment. This supports both Pylance in VS Code and
-basedpyright in Cursor.
-
-In VS Code, use Pylance and select the interpreter that ran the setup command. In Cursor, install the
-[basedpyright extension](https://marketplace.visualstudio.com/items?itemName=detachhead.basedpyright) instead of
-Pylance, select the same interpreter, and reload the window. Both language servers read `pyrightconfig.json`.
-
-When using the `isaacsim` extra, include it while generating the editor configuration so the command can discover the
-Isaac Sim installation:
-
-```bash
+# isaacsim extra を使っている場合
 uv run --extra isaacsim isaaclab --editor
-```
 
-For an Isaac Sim binaries installation that is not available in the project environment, provide its path explicitly:
-
-```bash
-# Linux
-uv run isaaclab --editor --isaac_path <isaac-sim-path>
-
-# Windows
+# 外部にインストールされた Isaac Sim バイナリを指定する場合
 uv run isaaclab --editor --isaac_path <isaac-sim-path>
 ```
 
-## Troubleshooting
+- **VS Code:** Pylance を使用し、上記コマンドを実行した Python インタプリタを選択します。
+- **Cursor:** Pylance の代わりに [basedpyright](https://marketplace.visualstudio.com/items?itemName=detachhead.basedpyright) をインストールし、同じインタプリタを選択してウィンドウをリロードします。
 
-If Pylance or basedpyright cannot resolve modules, confirm that the selected interpreter matches the one used to run the
-setup command, then reload the editor window. To add a missing extension or reduce indexing memory, edit the `extraPaths`
-array in the root `pyrightconfig.json`; remove simulator extension directories that the project does not use.
+### トラブルシューティング
+
+- **VS Code / Cursor でモジュールを解決できない:** 選択中のインタプリタが `isaaclab --editor` を実行したものと一致しているか確認し、ウィンドウをリロードしてください。
+- **拡張機能の追加やメモリ削減を行いたい:** ルート直下の `pyrightconfig.json` にある `extraPaths` 配列を編集し、不要なシミュレータ拡張機能のディレクトリを削除してください。
