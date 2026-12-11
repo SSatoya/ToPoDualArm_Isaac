@@ -71,7 +71,13 @@ isaaclab train --rl_library rsl_rl --task TopoDualArmIsaac-Reach --num_envs 256
 isaaclab play --rl_library rsl_rl --task TopoDualArmIsaac-Reach --checkpoint latest
 # isaac sim
 isaaclab play --rl_library rsl_rl --task TopoDualArmIsaac-Reach --checkpoint latest  --vis kit  
+# GUI が使えない環境では mp4 に録画（moviepy が必要: pip install "moviepy>=1.0.3,<2.0.0" imageio-ffmpeg）
+isaaclab play --rl_library rsl_rl --task TopoDualArmIsaac-Reach --checkpoint latest --video --video_length 600
 ```
+
+> [!NOTE]
+> `--video` の出力は `logs/rsl_rl/reach_topodualarm/<run>/videos/play/clip_model_<iter>_0000.mp4`（env_0、600 step ≒ 20 s）。
+> `--livestream 2`（WebRTC）は同梱のブラウザプレイヤーが無いため、headless では `--video` を使う。
 
 ### 3. 物理エンジンの切替・アセット確認
 

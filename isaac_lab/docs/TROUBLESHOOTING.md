@@ -247,6 +247,32 @@ yaw を ±180° まで広げた初回は iter 700 以降 0.88 → 0.33 に崩れ
   固定され、そのまま詰め区間になる）。実測で iter 1100 に 0.75、iter 1250 に 0.94、
   **最終 0.985**（位置 0.058/0.048 m、姿勢 0.09/0.10 rad）まで回復。
 
+## play の画面が見られない（GUI なし・`--livestream` でもブラウザで見られない）
+
+### 症状
+
+- `--vis kit` で起動すると `Cannot setup ExternalDragDrop without a default window` などの
+  エラーが出てウィンドウが開かない（X サーバがない / X 認証が通らない）。
+- `--livestream 2` を付けても http://localhost:8211 は待ち受けていない。
+  WebRTC シグナリングポート（49100）は開くが、この世代の Isaac Sim は**ブラウザ用プレイヤーを
+  同梱していない**（専用クライアントアプリが必要）。
+
+### 対処
+
+headless のまま **mp4 録画**してファイルで確認する。
+
+```bash
+# 初回のみ（コンテナ内 venv）
+pip install "moviepy>=1.0.3,<2.0.0" imageio-ffmpeg
+isaaclab play --rl_library rsl_rl --task TopoDualArmIsaac-Reach --checkpoint latest \
+  --video --video_length 600
+```
+
+出力は `logs/rsl_rl/reach_topodualarm/<run>/videos/play/clip_model_<iter>_0000.mp4`（env_0、30 fps）。
+切り出し確認は同梱の ffmpeg（`python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`）で
+フレームを PNG に書き出せばよい。GUI 表示を使う場合は X 認証の許可（`xhost`）と
+`-e DISPLAY=:0` の受け渡しが必要。
+
 ## `--checkpoint latest` の play が起動直後に終了する
 
 ### 症状
